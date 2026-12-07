@@ -1,0 +1,79 @@
+[project]
+name = "SenseNova-Realita"
+version = "1.0.0"
+description = "SenseNova-Realita inference runtime built on MiniMax-H3"
+readme = "README.md"
+requires-python = "==3.11.13"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "accelerate>=1.9,<2",
+  "av>=16.0.0",
+  "diffusers==0.40.0",
+  "einops>=0.8.1,<1",
+  "flash-attn-3==3.0.0",
+  "huggingface-hub>=1.23,<2",
+  "ninja>=1.11.1.4",
+  "numpy==1.26.4",
+  "omegaconf==2.3.0",
+  "packaging>=24.2",
+  "pillow>=10,<13",
+  "pydantic>=2.11.7,<3",
+  "safetensors>=0.5,<1",
+  "setuptools>=78.1.1",
+  "torch==2.13.0",
+  "torchaudio==2.11.0",
+  "torchvision==0.28.0",
+  "tqdm>=4.67,<5",
+  "transformers>=5.14.1",
+  "wheel>=0.45.1",
+]
+
+[project.scripts]
+sensenova-realita = "sensenova_realita.infer:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff==0.11.7",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126" }]
+torchvision = [{ index = "pytorch-cu126" }]
+torchaudio = [{ index = "pytorch-cu126" }]
+flash-attn-3 = { git = "https://github.com/Dao-AILab/flash-attention.git", rev = "0251105a2fb19d2957484b7f023cd8c115286ced", subdirectory = "hopper" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+package = true
+default-groups = []
+environments = ["sys_platform == 'linux'"]
+no-build-isolation-package = ["flash-attn-3"]
+
+[[tool.uv.dependency-metadata]]
+name = "flash-attn-3"
+version = "3.0.0"
+requires-python = ">=3.10"
+requires-dist = ["torch", "einops", "packaging", "ninja"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP006", "UP007"]
+ignore = ["E731", "E741"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+reportIncompatibleMethodOverride = false
+reportIncompatibleVariableOverride = false
+
