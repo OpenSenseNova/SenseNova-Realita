@@ -1,5 +1,5 @@
 model:
-  repo_path: ./checkpoints/SenseNova-Realita-H3
+  repo_path: ./checkpoints/SenseNova-Realita-V1.0
   dtype: bf16
 
 input:
@@ -10,7 +10,7 @@ input:
 output_dir: results/
 
 log_level: INFO
-sp_size: 8
+sp_size: 4
 num_inference_steps: 4
 seed: 42
 video_flow_shift: 5.0
@@ -20,6 +20,7 @@ attention:
   chunk_size: 5
   sink_chunk_num: 1
   latest_chunk_num: 2
+  audio_latest_chunk_num: 7
   media_rope_max_chunk_offset: 7
   sink_text_condition: true
   sink_ref_condition: true

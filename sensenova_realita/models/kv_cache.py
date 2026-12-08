@@ -4,17 +4,18 @@ from typing import TYPE_CHECKING
 
 import torch
 
+from sensenova_realita.streaming import audio_chunk_key
+
 if TYPE_CHECKING:
     from sensenova_realita.streaming import CacheKey, StreamingPlan
 
 
 class KVCache:
-    """Inference cache for conditions, one motion prompt and clean history.
+    """Cache conditions, one motion prompt, and clean history.
 
-    All blocks share one pair of concatenation workspaces. A returned prefix view
-    is valid only until the next ``get_and_update_kv_cache`` call, including calls
-    for another block. Consume it before advancing, on the same CUDA stream;
-    concurrent attention calls using this cache are not supported.
+    All blocks share the key and value workspaces. Use returned views on the
+    same CUDA stream before the next cache call, even for a different block.
+    Run attention calls sequentially.
     """
 
     def __init__(self, *, num_blocks: int, plan: "StreamingPlan") -> None:
@@ -83,11 +84,11 @@ class KVCache:
         value: torch.Tensor,
         block_idx: int,
     ) -> tuple[torch.Tensor, torch.Tensor, int, int]:
-        """Return ordered prefix + current KV and the current entry's offsets.
+        """Return the prefix followed by current KV, with current entry offsets.
 
-        With no prefix, the input tensors are returned directly. Otherwise the
-        outputs borrow the shared workspace; clone them if they must outlive this
-        attention call. Persisted entries never borrow workspace storage.
+        With an empty prefix, return the inputs directly. For a nonempty prefix,
+        clone the returned workspace views if needed after the next call.
+        Persisted entries have storage independent of the workspaces.
         """
         if key.ndim != 4 or key.shape != value.shape:
             raise ValueError("KV tensors must have matching [B,L,H,D] shapes")
@@ -100,9 +101,8 @@ class KVCache:
         prefix_value = [block[item][1] for item in self._prefix_keys]
         start = sum(item.shape[1] for item in prefix_key)
 
-        # A caller may feed back a view returned by the preceding call. Preserve
-        # both inputs before either workspace is overwritten, and keep any
-        # persisted slice from retaining or aliasing a whole scratch allocation.
+        # Copy workspace-backed inputs before reusing either workspace, so a
+        # stored slice holds only its own allocation.
         stable_key = self._independent_input(key)
         stable_value = self._independent_input(value)
         if self._persist:
@@ -174,15 +174,29 @@ class KVCache:
 
     def finish_chunk(self, chunk_index: int) -> None:
         next_chunk = chunk_index + 1
-        keep = (
-            set(self.plan.cached_history_indices(next_chunk))
-            if next_chunk < self.plan.num_chunks
-            else set()
-        )
-        for block in self._buffers:
-            for key in tuple(block):
-                if key[0] == "chunk" and key[1] not in keep:
-                    del block[key]
+        keep_full = set()
+        keep_audio = set()
+        if next_chunk < self.plan.num_chunks:
+            keep_full = set(self.plan.cached_history_indices(next_chunk))
+            keep_audio = set(self.plan.recent_audio_indices(next_chunk)) - keep_full
+
+        for entry in tuple(self._buffers[0]):
+            kind, index = entry
+            if kind == "chunk" and index not in keep_full:
+                if index in keep_audio:
+                    rows = self.plan.chunk_audio_row_slice(index)
+                    for block in self._buffers:
+                        key, value = block.pop(entry)
+                        block[audio_chunk_key(index)] = (
+                            key[:, rows].clone(),
+                            value[:, rows].clone(),
+                        )
+                else:
+                    for block in self._buffers:
+                        del block[entry]
+            elif kind == "audio_chunk" and index not in keep_audio:
+                for block in self._buffers:
+                    del block[entry]
         self._reset_operation()
 
     def _reset_operation(self) -> None:

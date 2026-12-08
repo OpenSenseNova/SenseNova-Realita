@@ -34,6 +34,7 @@ class AttentionConfig(StrictModel):
     chunk_size: Literal[5] = 5
     sink_chunk_num: Literal[1] = 1
     latest_chunk_num: Literal[2] = 2
+    audio_latest_chunk_num: int = Field(default=7, ge=latest_chunk_num, strict=True)
     media_rope_max_chunk_offset: Literal[7] = 7
     sink_text_condition: Literal[True] = True
     sink_ref_condition: Literal[True] = True
@@ -47,11 +48,11 @@ class InferenceConfig(StrictModel):
     attention: AttentionConfig = Field(default_factory=AttentionConfig)
     output_dir: Path = Path("results")
     log_level: str = "INFO"
-    sp_size: Literal[8] = 8
+    sp_size: int = Field(default=4, ge=1, strict=True)
     num_inference_steps: Literal[4] = 4
     seed: int = 42
-    video_flow_shift: Literal[5.0] = 5.0
-    audio_flow_shift: Literal[3.0] = 3.0
+    video_flow_shift: float = Field(default=5.0, gt=0, allow_inf_nan=False, strict=True)
+    audio_flow_shift: float = Field(default=3.0, gt=0, allow_inf_nan=False, strict=True)
 
     @field_validator("log_level")
     @classmethod
