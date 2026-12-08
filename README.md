@@ -198,6 +198,8 @@ model:
 └── vae/
 ```
 
+LightX2V also hosts the [standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) and provides [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) and [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF) variants on Hugging Face.
+
 #### 🧾 Input Manifest
 
 <p align="justify">The default configuration reads all nine samples in <a href="examples/examples.json"><code>examples/examples.json</code></a>. Each manifest entry contains prompts, one reference image, and any required audio. Media and text-file paths inside the manifest are resolved relative to the manifest file. Paths in the YAML configuration are resolved from the working directory, so run commands from the repository root.</p>
@@ -257,6 +259,14 @@ model:
   -m sensenova_realita.infer --config configs/inference.yaml
 ```
 <p align="justify">Each sample produces one <code>.mp4</code> file containing the generated video and audio in <code>output_dir</code>.</p>
+
+#### ⚡ Accelerated Inference with LightX2V
+
+[LightX2V](https://github.com/ModelTC/LightX2V) supports audio-driven video generation (RefA2V) and joint video and speech generation conditioned on reference audio (RefA2VA). Its CLI and HTTP server use the task names `refa2v` and `refa2av`, respectively.
+
+On eight NVIDIA GeForce RTX 5090 GPUs (32 GB each), the FP8 configuration generated 768p video at **24.8 fps for RefA2V** and **25.3 fps for RefA2VA**, above the 24 fps playback rate in both runs.
+
+[Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
 
 ### 🤝 Acknowledgements
 
