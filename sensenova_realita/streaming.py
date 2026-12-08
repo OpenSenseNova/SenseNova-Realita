@@ -29,6 +29,10 @@ def chunk_key(index: int) -> CacheKey:
     return "chunk", index
 
 
+def audio_chunk_key(index: int) -> CacheKey:
+    return "audio_chunk", index
+
+
 def _ceil_boundary(value: float) -> int:
     nearest = round(value)
     return (
@@ -98,7 +102,7 @@ class StreamingPlan:
         max_sinks = max(
             len(self.segment_sink_indices(index)) for index in range(len(starts))
         )
-        required = max_sinks + self.policy.latest_chunk_num - 1
+        required = max_sinks + self.policy.audio_latest_chunk_num - 1
         if self.policy.media_rope_max_chunk_offset < required:
             raise ValueError(
                 "media_rope_max_chunk_offset="
@@ -142,6 +146,12 @@ class StreamingPlan:
             video.stop + AUDIO_CHANNELS * audio.stop,
         )
 
+    def chunk_audio_row_slice(self, chunk_index: int) -> slice:
+        video, audio = self.chunk_slices(chunk_index)
+        video_rows = video.stop - video.start
+        audio_rows = AUDIO_CHANNELS * (audio.stop - audio.start)
+        return slice(video_rows, video_rows + audio_rows)
+
     def entry_position_ids(self, key: CacheKey) -> torch.Tensor:
         kind, index = key
         if key == GLOBAL_KEY:
@@ -150,8 +160,11 @@ class StreamingPlan:
             return self.reference_position_ids
         if kind == "prompt" and 0 <= index < len(self.prompt_position_ids):
             return self.prompt_position_ids[index]
-        if kind == "chunk" and 0 <= index < self.num_chunks:
-            return self.target_position_ids[self._chunk_row_slice(index)]
+        if kind in {"chunk", "audio_chunk"} and 0 <= index < self.num_chunks:
+            positions = self.target_position_ids[self._chunk_row_slice(index)]
+            if kind == "audio_chunk":
+                return positions[self.chunk_audio_row_slice(index)]
+            return positions
         raise KeyError(f"unknown cache entry {key}")
 
     def _layout(
@@ -243,12 +256,15 @@ class StreamingPlan:
         origin = sinks[0] if sinks else segment_start
         return sinks, origin, current - origin
 
-    def chunk_position_ids(self, chunk: int, current: int) -> torch.Tensor:
+    def chunk_position_ids(
+        self, chunk: int, current: int, *, audio_only: bool = False
+    ) -> torch.Tensor:
         if not 0 <= chunk <= current < self.num_chunks:
             raise ValueError(
                 f"invalid rolling chunks: chunk={chunk}, current={current}"
             )
-        positions = self.entry_position_ids(chunk_key(chunk))
+        key = audio_chunk_key(chunk) if audio_only else chunk_key(chunk)
+        positions = self.entry_position_ids(key)
         sinks, origin, current_local = self._rope_window(current)
         source_origin = self.entry_position_ids(chunk_key(origin))[0, 0]
         target_origin = self.entry_position_ids(chunk_key(0))[0, 0]
@@ -273,10 +289,10 @@ class StreamingPlan:
         self, keys: tuple[CacheKey, ...], current: int
     ) -> torch.Tensor:
         positions = [
-            self.chunk_position_ids(key[1], current)
-            if key[0] == "chunk"
-            else self.entry_position_ids(key)
-            for key in keys
+            self.chunk_position_ids(index, current, audio_only=kind == "audio_chunk")
+            if kind in {"chunk", "audio_chunk"}
+            else self.entry_position_ids((kind, index))
+            for kind, index in keys
         ]
         return (
             torch.cat(positions)
@@ -294,6 +310,23 @@ class StreamingPlan:
         )
         return tuple(sorted(history))
 
+    def recent_audio_indices(self, chunk: int) -> range:
+        # Keep audio history across switches for use after the first chunk.
+        return range(max(0, chunk - self.policy.audio_latest_chunk_num + 1), chunk)
+
+    def _history_keys(self, chunk: int, segment: int) -> tuple[CacheKey, ...]:
+        if chunk == int(self.segment_starts[segment]):
+            return tuple(
+                chunk_key(index)
+                for index in self.segment_sink_indices(segment)
+                if index < chunk
+            )
+        full = set(self.clean_history_indices(chunk))
+        return tuple(
+            chunk_key(index) if index in full else audio_chunk_key(index)
+            for index in sorted(full.union(self.recent_audio_indices(chunk)))
+        )
+
     def cached_history_indices(self, next_chunk: int) -> tuple[int, ...]:
         history = set(self.clean_history_indices(next_chunk))
         segment = self.segment_index(next_chunk)
@@ -306,16 +339,14 @@ class StreamingPlan:
         return tuple(sorted(history))
 
     def clean_prefix_keys(self, chunk: int) -> tuple[CacheKey, ...]:
-        return self.fixed_keys() + tuple(
-            chunk_key(index) for index in self.clean_history_indices(chunk)
-        )
+        return self.fixed_keys() + self._history_keys(chunk, self.segment_index(chunk))
 
     def noisy_prefix_keys(self, chunk: int) -> tuple[CacheKey, ...]:
         segment = self.segment_index(chunk)
         return (
             self.fixed_keys()
             + (prompt_key(segment),)
-            + tuple(chunk_key(index) for index in self.clean_history_indices(chunk))
+            + self._history_keys(chunk, segment)
         )
 
 

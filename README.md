@@ -1,41 +1,38 @@
 <h1 align="center">SenseNova-Realita</h1>
 
 <p align="center">
-  <a href="https://hamqiuz.github.io/causal-demo/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="Homepage" height="21"></a>
+  <strong>Real-Time Streaming Audio-Video Generation for Interactive Digital Humans</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="Homepage" height="21">
   &nbsp;&nbsp;
   <a href="https://github.com/OpenSenseNova/SenseNova-Realita"><img src="https://img.shields.io/badge/Code-181717.svg?logo=github&logoColor=white" alt="Code" height="21"></a>
   &nbsp;&nbsp;
   <a href="https://huggingface.co/sensenova/SenseNova-Realita-V1.0"><img src="https://img.shields.io/badge/Model-SenseNova--Realita--V1.0-yellow?logo=huggingface" alt="SenseNova-Realita V1.0 model" height="21"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/ModelTC/LightX2V"><img src="https://img.shields.io/badge/%E2%9A%A1%20LightX2V-181717.svg" alt="LightX2V GitHub repository" height="21"></a>
+  &nbsp;&nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" height="21"></a>
 </p>
 
-<p align="justify"><strong>SenseNova-Realita</strong> is an autoregressive framework for joint audio-video digital human generation with <strong>prompt switching</strong>. It is designed to follow changing motion instructions while maintaining visual and motion continuity. By keeping motion prompts separate from committed media history, it reuses the media KV cache across prompt switches.</p>
+<p align="justify"><strong>SenseNova-Realita</strong> is a digital human generation framework that produces video and audio together. It is designed to power interactive avatars and long-form character performances. Built on <strong>MiniMax-H3</strong>, SenseNova-Realita generates video and audio as a continuous stream, one chunk at a time. A persistent <strong>global prompt</strong> anchors the subject and scene throughout the stream, while segment-level <strong>motion prompts</strong> guide the character's actions over time.</p>
 
-<p align="justify">Built on <strong>MiniMax-H3</strong>, SenseNova-Realita generates video and audio in temporal chunks. A persistent <strong>global prompt</strong> defines the subject and scene, while ordered segment-level <strong>motion prompts</strong> control local behavior, enabling long-form motion changes without redefining the subject or scene.</p>
+### ✨ Key Features
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/e57206c3-5200-4a56-94f1-ad89b76ab872" alt="SenseNova-Realita overview" width="100%">
-</p>
+- **Interactive control.** Drive a character with speech or text. In the [per-chunk switching demo](#per-chunk-switching-every-17-frames), motion prompts change every 17 frames (about 0.71 s at 24 fps), and the character can visibly respond to a new prompt within one chunk.
+- **Long-horizon generation.** Preserve the subject's identity and keep the scene visually stable over long sequences. The final excerpt in the [RefA2V demo](#long-horizon-generation--refa2v-audio-driven-video-up-to-24-hours) shows this stability at the 24-hour mark of a continuous run, with the subject initialized only once.
+- **Real-time generation.** Generate each audio-video chunk with four denoising steps. Inference reaches real time on eight NVIDIA GeForce RTX 5090 GPUs with [LightX2V FP8](#-accelerated-inference-with-lightx2v).
 
 ### 📣 Latest News
 
-- **[Planned: 2026-12-09]** Public release of the SenseNova-Realita inference codebase.
-
-### 🔍 Method Overview
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/1328584f-f8ac-404b-ba76-235c6bfd50b9" alt="SenseNova-Realita method illustration" width="100%">
-</p>
-
-<ul>
-  <li><p align="justify"><strong>Global and segmented prompt representation.</strong> The global prompt describes persistent content, appearance, and scene semantics. Each motion prompt is attached to a temporal segment and becomes active at its chunk-aligned switch boundary.</p></li>
-  <li><p align="justify"><strong>Reusable clean history.</strong> The active motion prompt conditions denoising of the current chunk but is excluded from the clean-commit pass. This keeps the committed media KV reusable across prompt switches, while retaining the generated motion in the media history.</p></li>
-  <li><p align="justify"><strong>Unified support for three task modes.</strong> SenseNova-Realita supports <code>Ref2VA</code> for joint video and audio generation from a reference image, <code>RefA2V</code> for video generation driven by target audio, and <code>RefA2VA</code> for joint video and audio generation conditioned on reference audio.</p></li>
-  <li><p align="justify"><strong>Four-step distilled inference.</strong> The model uses Self-Gradient-Forcing distillation. Each media chunk is generated with four denoising steps, followed by a clean-commit pass that makes it available to subsequent chunks.</p></li>
-</ul>
+- **[2026-12-09]** Public release of the SenseNova-Realita-V1.0 inference codebase.
 
 ### 🎬 Demo
 
-#### Per-Chunk Prompt Switching
+> GitHub mutes embedded videos by default. **Unmute the player** to evaluate generated speech, voice consistency, and lip sync.
+
+#### Per-Chunk Switching (every 17 frames)
 
 <table>
 <tbody>
@@ -46,9 +43,9 @@ https://github.com/user-attachments/assets/f6a005bf-3a7f-4735-90f0-41705f688acd
 
 </td>
 <td align="left" valign="middle">
-<p>31 action prompts in a row, one every 17 frames (0.708 s of video). The top bar shows the active prompt so each switch can be checked against the motion; the bottom bar shows elapsed time. Not every switch lands within one chunk (see notes).</p>
+<p>31 action prompts in a row, one every 17 frames. The top bar shows the active prompt so each switch can be checked against the motion; the bottom bar shows elapsed time. Not every switch lands within one chunk (see notes).</p>
 <ul>
-<li><b>Switch interval:</b> 1 chunk (17 frames, 0.708 s)</li>
+<li><b>Switch interval:</b> 1 chunk (17 frames, 0.708 s at 24 fps)</li>
 <li><b>Schedule:</b> 31 consecutive action prompts (22.2 s)</li>
 <li><b>Usage &amp; observations:</b> See <a href="docs/prompt_switching.md">Prompt Switching Notes</a> for segment intervals, JSON examples, hit criteria, and common failure cases.</li>
 </ul>
@@ -57,15 +54,15 @@ https://github.com/user-attachments/assets/f6a005bf-3a7f-4735-90f0-41705f688acd
 </tbody>
 </table>
 
-#### Long-Horizon Generation · RefA2V (Up to 24 Hours)
+#### Long-Horizon Generation · RefA2V (Audio-Driven Video, Up to 24 Hours)
 
-Four 6-second excerpts sampled at **0 h · 8 h · 16 h · 24 h** from a single continuous 24-hour `RefA2V` generation, played sequentially at original speed.
+The demo plays four 6-second excerpts in sequence at their original speed. The clips were sampled at **0 h · 8 h · 16 h · 24 h** from a single continuous 24-hour `RefA2V` run. The subject was initialized once for the full run.
 
 https://github.com/user-attachments/assets/6058aece-c840-4f80-bb7b-6ed92b62ed71
 
 #### RefA2VA · Voice-Conditioned Video & Audio
 
-Conditioning on a reference image and reference audio to jointly generate target video and speech across diverse styles and languages.
+Conditioning on a reference image, reference audio, and text prompts to jointly generate target video and speech across diverse styles and languages.
 
 <table>
 <thead>
@@ -102,6 +99,14 @@ Joint video and speech generation from a single reference image and text prompts
 
 https://github.com/user-attachments/assets/ecbaaa2d-ac74-427e-93cc-aa27262e8ebf
 
+### 🔍 Method Overview
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1328584f-f8ac-404b-ba76-235c6bfd50b9" alt="SenseNova-Realita method illustration" width="100%">
+</p>
+
+The figure shows how SenseNova-Realita generates video and audio one chunk at a time. A reference image and global prompt establish the character and scene. Each chunk builds on the audio and video already generated while following the motion prompt for that segment, and four-step distillation keeps chunk synthesis fast enough for streaming.
+
 ### 🚀 Quick Start
 
 #### 🛠️ Installation
@@ -134,8 +139,7 @@ uv self update
 
 </details>
 
-<details>
-<summary>Install the Python environment with uv</summary>
+**Install the Python environment with uv**
 
 <p align="justify">Run the following commands from the repository root:</p>
 
@@ -150,24 +154,22 @@ uv sync
 source .venv/bin/activate
 ```
 
-<p align="justify"><code>uv sync</code> installs the CUDA 12.6 PyTorch packages and builds FlashAttention-3 from the pinned Hopper source revision. </p>
-
-</details>
+<p align="justify"><code>uv sync</code> installs the CUDA 12.6 PyTorch packages and builds FlashAttention-3 from the pinned Hopper source revision. Keep the virtual environment active for the remaining steps, and reactivate it if you open a new shell.</p>
 
 <details>
 <summary>Verify the Environment</summary>
 
-<p align="justify">Run the checks below from the repository root after installation. They use the Python interpreter in <code>.venv</code> explicitly and do not require the development dependency group.</p>
+<p align="justify">Run the checks below from the repository root to verify the runtime dependencies.</p>
 
 ```bash
 # Check the Transformers APIs used by the prompt encoder.
-.venv/bin/python -c 'import transformers; from transformers import Qwen2TokenizerFast, Qwen3VLForConditionalGeneration, Qwen3VLProcessor; print("transformers:", transformers.__version__); print("Transformers API: OK")'
+python -c 'import transformers; from transformers import Qwen2TokenizerFast, Qwen3VLForConditionalGeneration, Qwen3VLProcessor; print("transformers:", transformers.__version__); print("Transformers API: OK")'
 
 # Check the MiniMax-H3 classes supplied by Diffusers.
-.venv/bin/python -c 'import diffusers; from diffusers import AutoencoderKLMiniMaxH3, AutoencoderKLMiniMaxH3Audio, MiniMaxH3Transformer3DModel; print("diffusers:", diffusers.__version__); print("MiniMax-H3 Diffusers API: OK")'
+python -c 'import diffusers; from diffusers import AutoencoderKLMiniMaxH3, AutoencoderKLMiniMaxH3Audio, MiniMaxH3Transformer3DModel; print("diffusers:", diffusers.__version__); print("MiniMax-H3 Diffusers API: OK")'
 
 # Check that FlashAttention-3 and its compiled CUDA extension can load.
-.venv/bin/python -c 'import flash_attn_interface; print("FlashAttention-3 import: OK")'
+python -c 'import flash_attn_interface; print("FlashAttention-3 import: OK")'
 ```
 
 <p align="justify">All three commands must exit successfully. These are import checks; they do not validate multi-GPU communication, available memory, or a complete inference run.</p>
@@ -176,17 +178,19 @@ source .venv/bin/activate
 
 #### 📥 Model Preparation
 
-<p align="justify">Obtain a compatible Realita checkpoint before running inference. To load it from Hugging Face, set <code>model.repo_path</code> in <a href="configs/inference.yaml"><code>configs/inference.yaml</code></a> to the model repository below, once it is available to your account:</p>
+<p align="justify">Run the following command from the repository root to download the checkpoint. If the Hugging Face repository requires authentication, run <code>hf auth login</code> first with an account that has access.</p>
 
-```yaml
-model:
-  repo_path: sensenova/SenseNova-Realita-V1.0
+```bash
+hf download sensenova/SenseNova-Realita-V1.0 \
+  --local-dir ./checkpoints/SenseNova-Realita-V1.0
 ```
+
+<p align="justify">This directory matches the default <code>model.repo_path</code> in <a href="configs/inference.yaml"><code>configs/inference.yaml</code></a>.</p>
 
 <p align="justify">The model directory must contain the five shared MiniMax-H3 subfolders alongside <code>transformer_realita/</code>, which holds the Realita Diffusers configuration and safetensors weights. The base MiniMax-H3 checkpoint alone does not supply the Realita transformer. A sharded checkpoint has the following layout:</p>
 
 ```text
-./checkpoints/SenseNova-Realita-H3/
+./checkpoints/SenseNova-Realita-V1.0/
 ├── audio_vae/
 ├── processor/
 ├── text_encoder/
@@ -197,8 +201,6 @@ model:
 │   └── diffusion_pytorch_model.safetensors.index.json
 └── vae/
 ```
-
-LightX2V also hosts the [standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) and provides [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) and [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF) variants on Hugging Face.
 
 #### 🧾 Input Manifest
 
@@ -252,25 +254,49 @@ LightX2V also hosts the [standard checkpoint](https://huggingface.co/lightx2v/Se
 
 #### ▶️ Inference
 
-<p align="justify">Run the example configuration on a single node with eight NVIDIA H800 GPUs:</p>
+<p align="justify">The supplied inference configuration uses four NVIDIA Hopper GPUs on a single node, with four-way sequence parallelism (SP4) and FlashAttention-3. Run it from the repository root:</p>
 
 ```bash
-.venv/bin/torchrun --standalone --nproc_per_node=8 \
+torchrun --standalone --nproc_per_node=4 \
   -m sensenova_realita.infer --config configs/inference.yaml
 ```
 <p align="justify">Each sample produces one <code>.mp4</code> file containing the generated video and audio in <code>output_dir</code>.</p>
 
-#### ⚡ Accelerated Inference with LightX2V
+> **Tip.** In [`configs/inference.yaml`](configs/inference.yaml), `input.manifests` selects the input manifests and `output_dir` sets where videos are saved (`results/` by default). For a quick smoke test, copy one entry from [`examples/examples.json`](examples/examples.json) into a JSON array in `examples/smoke_test.json`, then set `input.manifests` to `["examples/smoke_test.json"]` and rerun the command above.
 
-[LightX2V](https://github.com/ModelTC/LightX2V) supports audio-driven video generation (RefA2V) and joint video and speech generation conditioned on reference audio (RefA2VA). Its CLI and HTTP server use the task names `refa2v` and `refa2av`, respectively.
+### ⚡ Accelerated Inference with LightX2V
 
-On eight NVIDIA GeForce RTX 5090 GPUs (32 GB each), the FP8 configuration generated 768p video at **24.8 fps for RefA2V** and **25.3 fps for RefA2VA**, above the 24 fps playback rate in both runs.
+LightX2V provides an optimized inference runtime for SenseNova-Realita. Its CLI and HTTP server expose audio-driven video generation as `refa2v` (RefA2V) and joint video and speech generation conditioned on reference audio as `refa2av` (RefA2VA).
 
-[Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
+| Runtime | Precision | Hardware | Tasks | Reported throughput (768p) |
+|---|---|---|---|---|
+| Native (Quick Start) | BF16 | 4× NVIDIA Hopper | `Ref2VA`, `RefA2V`, `RefA2VA` | Offline |
+| **LightX2V** | FP8 | 8× NVIDIA GeForce RTX 5090 (32 GB each) | `RefA2V`, `RefA2VA` | **24.8 fps** (RefA2V), **25.3 fps** (RefA2VA) |
+
+Both LightX2V runs exceeded the 24 fps playback rate.
+
+- **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
+- **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
 
 ### 🤝 Acknowledgements
 
-<p align="justify">This inference runtime builds on the MiniMax-H3 Ref2VA Diffusers model, <a href="https://github.com/huggingface/diffusers">Diffusers</a>, and <a href="https://github.com/Dao-AILab/flash-attention/tree/main/hopper">FlashAttention-3</a>. The distillation method builds on <a href="https://github.com/zhuang2002/Self_Gradient_Forcing">Self Gradient Forcing (SGF)</a>.</p>
+<p align="justify">The native SenseNova-Realita runtime builds on the MiniMax-H3 Ref2VA Diffusers model, <a href="https://github.com/huggingface/diffusers">Diffusers</a>, and <a href="https://github.com/Dao-AILab/flash-attention/tree/main/hopper">FlashAttention-3</a>. The distillation method builds on <a href="https://github.com/zhuang2002/Self_Gradient_Forcing">Self Gradient Forcing (SGF)</a>.</p>
+
+We thank the ModelTC team for adapting and optimizing SenseNova-Realita inference in [LightX2V](https://github.com/ModelTC/LightX2V).
+
+### 📚 Citation
+
+If you use SenseNova-Realita in your research, please cite this software release.
+
+```bibtex
+@misc{opensensenova2026realita,
+  author = {{OpenSenseNova}},
+  title  = {{SenseNova-Realita}},
+  year   = {2026},
+  note   = {Version 1.0.0},
+  url    = {https://github.com/OpenSenseNova/SenseNova-Realita}
+}
+```
 
 ### ⚖️ License
 
