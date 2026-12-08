@@ -23,7 +23,7 @@
 ### 🔍 Method Overview
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f85fac44-7a45-4a5b-878b-76835680d8ad" alt="SenseNova-Realita method illustration" width="100%">
+  <img src="https://github.com/user-attachments/assets/1328584f-f8ac-404b-ba76-235c6bfd50b9" alt="SenseNova-Realita method illustration" width="100%">
 </p>
 
 <ul>
@@ -35,13 +35,7 @@
 
 ### 🎬 Demo
 
-#### Prompt Switching
-
-One shared opening followed by four different motion prompts.
-
-https://github.com/user-attachments/assets/0698e3d4-913e-46bc-8f68-152b888b17e6
-
-**Per-Chunk Switching (every 17 frames)**
+#### Per-Chunk Prompt Switching
 
 <table>
 <tbody>
