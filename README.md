@@ -1,6 +1,10 @@
 <h1 align="center">SenseNova-Realita</h1>
 
 <p align="center">
+  <strong>English</strong> | <a href="README_zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <strong>Real-Time Streaming Audio-Video Generation for Interactive Digital Humans</strong>
 </p>
 
@@ -16,13 +20,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" height="21"></a>
 </p>
 
-<p align="justify"><strong>SenseNova-Realita</strong> is a digital human generation framework that produces video and audio together. It is designed to power interactive avatars and long-form character performances. Built on <strong>MiniMax-H3</strong>, SenseNova-Realita generates video and audio as a continuous stream, one chunk at a time. A persistent <strong>global prompt</strong> anchors the subject and scene throughout the stream, while segment-level <strong>motion prompts</strong> guide the character's actions over time.</p>
+<p align="justify"><strong>SenseNova-Realita</strong> is a digital human generation model that produces video and audio together. It is designed to power interactive avatars and long-form character performances. Built on <strong>MiniMax-H3</strong>, SenseNova-Realita generates video and audio as a continuous stream, one chunk at a time. A persistent <strong>global prompt</strong> anchors the subject and scene throughout the stream, while segment-level <strong>motion prompts</strong> guide the character's actions over time.</p>
 
 ### ✨ Key Features
 
-- **Interactive control.** Drive a character with speech or text. In the [per-chunk switching demo](#per-chunk-switching-every-17-frames), motion prompts change every 17 frames (about 0.71 s at 24 fps), and the character can visibly respond to a new prompt within one chunk.
-- **Long-horizon generation.** Preserve the subject's identity and keep the scene visually stable over long sequences. The final excerpt in the [RefA2V demo](#long-horizon-generation--refa2v-audio-driven-video-up-to-24-hours) shows this stability at the 24-hour mark of a continuous run, with the subject initialized only once.
-- **Real-time generation.** Generate each audio-video chunk with four denoising steps. [LightX2V FP8](#-accelerated-inference-with-lightx2v) exceeds the 24 fps playback rate at both 544p (4× NVIDIA GeForce RTX 5090) and 768p (8× NVIDIA GeForce RTX 5090).
+- **Interactive Control.** SenseNova-Realita drives a character with audio or text. Motion prompts can change as often as every 17 frames (about 0.71 s at 24 fps), and most motions start responding to a new prompt within a single 17-frame chunk. See the [Switch Every 0.71 s demo](#per-chunk-switching-every-17-frames).
+- **Long-Horizon Generation.** SenseNova-Realita keeps the character's appearance and the scene consistent over time. Set the character once at the start, and the model can generate up to 24 hours of continuous video, as shown in the [RefA2V demo](#refa2v--audio-driven-video-long-horizon-generation-up-to-24-hours).
+- **Real-Time Streaming.** Generate each audio-video chunk with four denoising steps. In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](#-inference-with-lightx2v) achieved real-time video generation at 24 fps in both configurations: 768p on eight GPUs and 544p on four.
 
 ### 📣 Latest News
 
@@ -43,10 +47,10 @@ https://github.com/user-attachments/assets/f6a005bf-3a7f-4735-90f0-41705f688acd
 
 </td>
 <td align="left" valign="middle">
-<p>31 action prompts in a row, one every 17 frames. The top bar shows the active prompt so each switch can be checked against the motion; the bottom bar shows elapsed time. Not every switch lands within one chunk (see notes).</p>
+<p>31 motion prompts in a row, one every 17 frames. The top bar shows the active prompt so each switch can be checked against the motion; the bottom bar shows elapsed time. Most motions start responding to a new prompt within a single 17-frame chunk (see notes for common failure cases).</p>
 <ul>
-<li><b>Switch interval:</b> 1 chunk (17 frames, 0.708 s at 24 fps)</li>
-<li><b>Schedule:</b> 31 consecutive action prompts (22.2 s)</li>
+<li><b>Switch interval:</b> 1 chunk (17 frames, about 0.71 s at 24 fps)</li>
+<li><b>Schedule:</b> 31 consecutive motion prompts (22.2 s)</li>
 <li><b>Usage &amp; observations:</b> See <a href="docs/prompt_switching.md">Prompt Switching Notes</a> for segment intervals, JSON examples, hit criteria, and common failure cases.</li>
 </ul>
 </td>
@@ -54,15 +58,15 @@ https://github.com/user-attachments/assets/f6a005bf-3a7f-4735-90f0-41705f688acd
 </tbody>
 </table>
 
-#### Long-Horizon Generation · RefA2V (Audio-Driven Video, Up to 24 Hours)
+#### RefA2V · Audio-Driven Video (Long-Horizon Generation, Up to 24 Hours)
 
-The demo plays four 6-second excerpts in sequence at their original speed. The clips were sampled at **0 h · 8 h · 16 h · 24 h** from a single continuous 24-hour `RefA2V` run. The subject was initialized once for the full run.
+The demo plays four 6-second excerpts in sequence at their original speed. The clips were sampled at **0 h · 8 h · 16 h · 24 h** from a single continuous 24-hour `RefA2V` run. The character was set once at the start of the full run.
 
 https://github.com/user-attachments/assets/6058aece-c840-4f80-bb7b-6ed92b62ed71
 
-#### RefA2VA · Voice-Conditioned Video & Audio
+#### RefA2VA · Audio–Video Generation from Text and a Reference Voice
 
-Conditioning on a reference image, reference audio, and text prompts to jointly generate target video and audio across diverse styles and languages.
+Given a reference image, generate audio and video from text and a reference voice across diverse styles and languages. Text specifies the new utterance and the audio reference conditions its vocal characteristics.
 
 <table>
 <thead>
@@ -93,9 +97,9 @@ https://github.com/user-attachments/assets/57eeffad-1192-47eb-9905-982a87a3e137
 </tbody>
 </table>
 
-#### Ref2VA · Image-to-Video & Audio
+#### Ref2VA · Audio–Video Generation from Text
 
-Joint video and audio generation from a single reference image and text prompts (21 s, 1344 × 768).
+Given a reference image, generate audio and video from text, with the voice described in the prompt (21 s, 1344 × 768).
 
 https://github.com/user-attachments/assets/ecbaaa2d-ac74-427e-93cc-aa27262e8ebf
 
@@ -235,16 +239,16 @@ hf download sensenova/SenseNova-Realita-V1.0 \
 
 | Task | Required audio field | Behavior |
 |---|---|---|
-| `Ref2VA` | None | Generate video and audio jointly. |
-| `RefA2V` | `audio_path` | Generate video from target audio; the output audio is VAE-reconstructed. |
-| `RefA2VA` | `ref_audio_path` | Condition on reference audio and generate target video and audio. |
+| `Ref2VA` | None | Audio–video generation from text, with the voice described in the prompt. |
+| `RefA2V` | `audio_path` | Video generation driven by audio. Driving audio supplies the spoken content. |
+| `RefA2VA` | `ref_audio_path` | Audio–video generation from text and a reference voice. Text specifies the new utterance and the audio reference conditions its vocal characteristics. |
 
 | Field | Constraint |
 |---|---|
 | `sample_id` | Optional nonempty output identifier; defaults to the reference image's filename stem. |
 | `task` | One of the three task names above, defined at the sample level. |
 | `global_text` | Nonempty sample-level text, provided inline or as an existing UTF-8 file path. |
-| `segments` | A nonempty ordered list of segments, each with `end_frame` and `motion_text`. Do not set `start_frame`, `task`, or `global_text` inside a segment. |
+| `segments` | A nonempty ordered list of segments, each with `end_frame` and `motion_text`. |
 | `motion_text` | Nonempty segment-level text, provided inline or as an existing UTF-8 file path. |
 | `fps` | Positive, finite source frame rate used to interpret `end_frame`; defaults to 24. Output is always 24 fps. |
 | `end_frame` | Inclusive, zero-based end-frame index at the source `fps`. Values must be strictly increasing integers. The first segment starts at frame 0; each later segment starts at the previous end + 1. |
@@ -264,16 +268,18 @@ torchrun --standalone --nproc_per_node=4 \
 
 > **Tip.** In [`configs/inference.yaml`](configs/inference.yaml), `input.manifests` selects the input manifests and `output_dir` sets where videos are saved (`results/` by default). For a quick smoke test, copy one entry from [`examples/examples.json`](examples/examples.json) into a JSON array in `examples/smoke_test.json`, then set `input.manifests` to `["examples/smoke_test.json"]` and rerun the command above.
 
-### ⚡ Accelerated Inference with LightX2V
+### ⚡ Inference with LightX2V
 
-LightX2V provides an optimized inference runtime for SenseNova-Realita. Its CLI and HTTP server expose audio-driven video generation as `refa2v` (RefA2V) and joint video and audio generation conditioned on reference audio as `refa2av` (RefA2VA).
+For SenseNova-Realita, LightX2V accelerates video generation through FP8 quantization, operator fusion, reuse of intermediate results, and optimized inter-GPU communication. Its WebSocket streaming interface and buffer-aware scheduling keep audio and video playback smooth during interactive sessions.
 
-| Resolution | GPU configuration | `RefA2V` throughput | `RefA2VA` throughput |
+Its CLI and HTTP server expose video generation driven by audio as `refa2v` (RefA2V) and audio–video generation from text and a reference voice as `refa2av` (RefA2VA).
+
+| Resolution | GPU configuration | `RefA2V` **Steady-state fps** | `RefA2VA` **Steady-state fps** |
 |---|---|---:|---:|
-| 544p | 4× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | **27.35 fps** | **27.8 fps** |
-| 768p | 8× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | **24.8 fps** | **25.3 fps** |
+| 544p | 4× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | 27.35 fps | 27.77 fps |
+| 768p | 8× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | 24.78 fps | 25.34 fps |
 
-Both tasks exceed the 24 fps playback rate at 544p on four GPUs and at 768p on eight GPUs.
+In offline benchmarks on consumer-grade RTX 5090 GPUs, LightX2V achieved real-time video generation at 24 fps in both configurations: 768p on eight GPUs and 544p on four.
 
 - **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
