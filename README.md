@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nova-ai.sensecore.tech/realita"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="Homepage" height="21"></a>
+  <a href="https://www.sensenova.ai/realita"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="Homepage" height="21"></a>
   &nbsp;&nbsp;
   <a href="https://github.com/OpenSenseNova/SenseNova-Realita"><img src="https://img.shields.io/badge/Code-181717.svg?logo=github&logoColor=white" alt="Code" height="21"></a>
   &nbsp;&nbsp;
