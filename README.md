@@ -28,7 +28,7 @@
 
 - **Interactive Control.** SenseNova-Realita drives a character with audio or text. Motion prompts can change as often as every 17 frames (about 0.71 s at 24 fps), and most motions start responding to a new prompt within a single 17-frame chunk. See the [Switch Every 0.71 s demo](#per-chunk-switching-every-17-frames).
 - **Long-Horizon Generation.** SenseNova-Realita keeps the character's appearance and the scene consistent over time. Set the character once at the start, and the model can generate up to 24 hours of continuous video, as shown in the [RefA2V demo](#refa2v--audio-driven-video-long-horizon-generation-up-to-24-hours).
-- **Real-Time Streaming.** In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](https://github.com/ModelTC/LightX2V) generated video in real time at 24 fps using eight GPUs for 768p and four for 544p. See the [SenseNova-Realita guide](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal). Both **[FP8 weights](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) (recommended) and [GGUF weights](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)** are available.
+- **Real-Time Streaming.** In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](https://github.com/ModelTC/LightX2V) generated video in real time at 24 fps using eight GPUs for 768p and four for 544p. See the [SenseNova-Realita guide](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal). Both [FP8 weights](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) (recommended) and [GGUF weights](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF) are available.
 
 ### 📣 Latest News
 
