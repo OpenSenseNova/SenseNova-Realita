@@ -290,6 +290,10 @@ LightX2V 通过 FP8 量化、算子融合、中间结果复用和 GPU 间通信�
 - **Hugging Face 模型权重** · [标准权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **部署** · [LightX2V 仓库](https://github.com/ModelTC/LightX2V) · [推理配置](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI 示例](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP 服务与请求示例](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
 
+### 参与贡献
+
+本地检查与 PR 提交流程见[贡献指南](CONTRIBUTING.md)。
+
 ### 🤝 致谢
 
 <p align="justify">SenseNova-Realita 的原生推理实现基于 MiniMax-H3 Ref2VA Diffusers 模型、<a href="https://github.com/huggingface/diffusers">Diffusers</a> 和 <a href="https://github.com/Dao-AILab/flash-attention/tree/main/hopper">FlashAttention-3</a> 构建，蒸馏方法基于 <a href="https://github.com/zhuang2002/Self_Gradient_Forcing">Self Gradient Forcing（SGF）</a>。</p>
