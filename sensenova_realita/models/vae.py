@@ -82,16 +82,14 @@ class VAEHandler:
         self, rows: torch.Tensor, num_audio_latents: int
     ) -> torch.Tensor:
         if rows.ndim != 3 or rows.shape[:2] != (1, 2 * num_audio_latents):
-            raise ValueError(
-                f"audio rows must be [1,2*T,C], got {tuple(rows.shape)}"
-            )
+            raise ValueError(f"audio rows must be [1,2*T,C], got {tuple(rows.shape)}")
         latents = unpack_audio_tokens(rows[0], num_audio_latents)
         mean = torch.tensor(
             self.audio_vae.config.latents_mean, device=rows.device
         ).view(1, -1, 1)
-        std = torch.tensor(
-            self.audio_vae.config.latents_std, device=rows.device
-        ).view(1, -1, 1)
+        std = torch.tensor(self.audio_vae.config.latents_std, device=rows.device).view(
+            1, -1, 1
+        )
         return latents * std + mean
 
     def decode_audio_latents(self, latents: torch.Tensor) -> torch.Tensor:
@@ -189,10 +187,9 @@ class AudioDecoder:
             upsample = activation.upsample
             downsample = activation.downsample.lowpass
             ratio = int(upsample.stride)
-            return (
-                (int(upsample.filter.shape[-1]) - 1) * step / 2
-                + (int(downsample.filter.shape[-1]) - 1) * step / ratio / 2
-            )
+            return (int(upsample.filter.shape[-1]) - 1) * step / 2 + (
+                int(downsample.filter.shape[-1]) - 1
+            ) * step / ratio / 2
 
         radius = conv_radius(decoder.conv_pre, 1.0)
         step = 1.0
@@ -339,4 +336,3 @@ class VideoDecoder:
             )
         self.pending_overlap = None
         return tail
-

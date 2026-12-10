@@ -71,4 +71,3 @@ def all_gather(value: torch.Tensor, dim: int = 1) -> torch.Tensor:
     parts = [torch.empty_like(value) for _ in range(RUNTIME.sp_size)]
     dist.all_gather(parts, value.contiguous(), group=RUNTIME.group)
     return torch.cat(parts, dim=dim)
-

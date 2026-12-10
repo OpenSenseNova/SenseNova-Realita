@@ -15,12 +15,12 @@ def _tensor_spec(batch: dict[str, Any]) -> tuple[dict, dict, dict]:
     for key, value in batch.items():
         if torch.is_tensor(value):
             tensors[key] = (tuple(value.shape), value.dtype)
-        elif isinstance(value, list) and value and all(
-            torch.is_tensor(item) for item in value
+        elif (
+            isinstance(value, list)
+            and value
+            and all(torch.is_tensor(item) for item in value)
         ):
-            tensor_lists[key] = [
-                (tuple(item.shape), item.dtype) for item in value
-            ]
+            tensor_lists[key] = [(tuple(item.shape), item.dtype) for item in value]
         else:
             objects[key] = value
     return tensors, tensor_lists, objects
@@ -60,4 +60,3 @@ def broadcast_batch(batch: dict[str, Any] | None) -> dict[str, Any]:
             values.append(tensor)
         result[key] = values
     return result
-

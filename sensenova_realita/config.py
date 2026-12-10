@@ -71,4 +71,3 @@ class InferenceConfig(StrictModel):
             OmegaConf.load(config_path), resolve=True, throw_on_missing=True
         )
         return cls.model_validate(raw)
-

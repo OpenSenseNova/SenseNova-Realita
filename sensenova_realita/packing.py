@@ -66,12 +66,7 @@ class ImageReferenceGeometry:
 def video_latent_num_frames(num_frames: int) -> int:
     if num_frames % FRAMES_PER_CHUNK != LATENTS_PER_CHUNK:
         raise ValueError(f"num_frames must have form 17*n+5, got {num_frames}")
-    return (
-        (num_frames - LATENTS_PER_CHUNK)
-        // FRAMES_PER_CHUNK
-        * LATENTS_PER_CHUNK
-        + 2
-    )
+    return (num_frames - LATENTS_PER_CHUNK) // FRAMES_PER_CHUNK * LATENTS_PER_CHUNK + 2
 
 
 def audio_latent_num_frames(num_frames: int) -> int:
@@ -98,9 +93,7 @@ def patchify_video_latents(
         patch_w,
     )
     latents = latents.permute(0, 2, 4, 6, 1, 3, 5, 7)
-    return latents.reshape(
-        -1, channels * patch_t * patch_h * patch_w
-    ).contiguous()
+    return latents.reshape(-1, channels * patch_t * patch_h * patch_w).contiguous()
 
 
 def unpatchify_video_tokens(
@@ -175,16 +168,16 @@ def build_row_timesteps(
     row_timesteps = torch.full(
         (layout.sequence_length,), video_timestep, dtype=torch.float32
     )
-    row_timesteps[
-        layout.video_indices[: layout.num_condition_video_rows]
-    ] = condition_video_timestep
-    row_timesteps[
-        layout.audio_indices[layout.num_condition_audio_rows :]
-    ] = audio_timestep
+    row_timesteps[layout.video_indices[: layout.num_condition_video_rows]] = (
+        condition_video_timestep
+    )
+    row_timesteps[layout.audio_indices[layout.num_condition_audio_rows :]] = (
+        audio_timestep
+    )
     if layout.num_condition_audio_rows:
-        row_timesteps[
-            layout.audio_indices[: layout.num_condition_audio_rows]
-        ] = condition_audio_timestep
+        row_timesteps[layout.audio_indices[: layout.num_condition_audio_rows]] = (
+            condition_audio_timestep
+        )
     return torch.unique(row_timesteps, sorted=True, return_inverse=True)
 
 
@@ -216,4 +209,3 @@ def build_image_presentation(
         emit(*text(f"<Audio {index}>: "))
     emit(*text(prompt))
     return token_ids, token_tags
-

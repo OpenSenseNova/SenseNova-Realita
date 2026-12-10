@@ -274,8 +274,7 @@ class StreamingPlan:
         else:
             max_slot_chunk = origin + self.policy.media_rope_max_chunk_offset
             max_time = (
-                self.entry_position_ids(chunk_key(max_slot_chunk))[0, 0]
-                + segment_shift
+                self.entry_position_ids(chunk_key(max_slot_chunk))[0, 0] + segment_shift
             )
             current_time = self.entry_position_ids(chunk_key(current))[0, 0]
             shift = max_time - current_time
@@ -305,9 +304,7 @@ class StreamingPlan:
         history = {
             index for index in self.segment_sink_indices(segment) if index < chunk
         }
-        history.update(
-            range(max(0, chunk - self.policy.latest_chunk_num + 1), chunk)
-        )
+        history.update(range(max(0, chunk - self.policy.latest_chunk_num + 1), chunk))
         return tuple(sorted(history))
 
     def recent_audio_indices(self, chunk: int) -> range:
@@ -415,8 +412,10 @@ def build_streaming_plan(
     audio_rows = num_reference_audio_latents * AUDIO_CHANNELS
     if audio_rows:
         positions = torch.zeros(audio_rows, 3, dtype=torch.float64)
-        times = global_count + len(references) + torch.arange(
-            num_reference_audio_latents, dtype=torch.float64
+        times = (
+            global_count
+            + len(references)
+            + torch.arange(num_reference_audio_latents, dtype=torch.float64)
         )
         positions[:, 0] = times.repeat(AUDIO_CHANNELS)
         positions[:, 2] = width_grid[[0, -1]].repeat_interleave(
@@ -492,4 +491,3 @@ def build_streaming_plan(
         policy=policy,
         patch_size=patch_size,
     )
-

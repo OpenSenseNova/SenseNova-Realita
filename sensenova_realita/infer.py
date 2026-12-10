@@ -139,9 +139,7 @@ def run(config: InferenceConfig) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="SenseNova-Realita inference runtime"
-    )
+    parser = argparse.ArgumentParser(description="SenseNova-Realita inference runtime")
     parser.add_argument(
         "--config", default="configs/inference.yaml", help="inference YAML path"
     )
@@ -151,4 +149,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

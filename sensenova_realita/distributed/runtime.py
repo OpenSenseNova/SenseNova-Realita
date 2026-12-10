@@ -85,4 +85,3 @@ def shard_module(
         fully_shard(block, **kwargs)
     fully_shard(model, **kwargs)
     return model
-

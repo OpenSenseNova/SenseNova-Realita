@@ -107,9 +107,7 @@ class PromptEncoder:
         pixel_values = vision["pixel_values"]
         image_grid_thw = vision["image_grid_thw"]
         merge_size = self.processor.image_processor.merge_size**2
-        image_token_counts = [
-            int(grid.prod()) // merge_size for grid in image_grid_thw
-        ]
+        image_token_counts = [int(grid.prod()) // merge_size for grid in image_grid_thw]
         token_ids, token_tags = build_image_presentation(
             self.tokenizer,
             prompt,
@@ -149,4 +147,3 @@ class PromptEncoder:
         embeds = embeds.to(self.dtype)
         tags = torch.tensor(token_tags, dtype=torch.long, device=embeds.device)
         return embeds, tags
-

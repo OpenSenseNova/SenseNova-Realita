@@ -76,4 +76,3 @@ ignore = ["E731", "E741"]
 typeCheckingMode = "basic"
 reportIncompatibleMethodOverride = false
 reportIncompatibleVariableOverride = false
-
