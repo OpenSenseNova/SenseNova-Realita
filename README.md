@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="Homepage" height="21">
+  <a href="https://nova-ai.sensecore.tech/realita"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="Homepage" height="21"></a>
   &nbsp;&nbsp;
   <a href="https://github.com/OpenSenseNova/SenseNova-Realita"><img src="https://img.shields.io/badge/Code-181717.svg?logo=github&logoColor=white" alt="Code" height="21"></a>
   &nbsp;&nbsp;
@@ -22,11 +22,11 @@
 
 - **Interactive control.** Drive a character with speech or text. In the [per-chunk switching demo](#per-chunk-switching-every-17-frames), motion prompts change every 17 frames (about 0.71 s at 24 fps), and the character can visibly respond to a new prompt within one chunk.
 - **Long-horizon generation.** Preserve the subject's identity and keep the scene visually stable over long sequences. The final excerpt in the [RefA2V demo](#long-horizon-generation--refa2v-audio-driven-video-up-to-24-hours) shows this stability at the 24-hour mark of a continuous run, with the subject initialized only once.
-- **Real-time generation.** Generate each audio-video chunk with four denoising steps. Inference reaches real time on eight NVIDIA GeForce RTX 5090 GPUs with [LightX2V FP8](#-accelerated-inference-with-lightx2v).
+- **Real-time generation.** Generate each audio-video chunk with four denoising steps. [LightX2V FP8](#-accelerated-inference-with-lightx2v) exceeds the 24 fps playback rate at both 544p (4× NVIDIA GeForce RTX 5090) and 768p (8× NVIDIA GeForce RTX 5090).
 
 ### 📣 Latest News
 
-- **[2026-12-09]** Public release of the SenseNova-Realita-V1.0 inference codebase.
+- **[2026-12-10]** Public release of the SenseNova-Realita-V1.0 inference codebase.
 
 ### 🎬 Demo
 
@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/6058aece-c840-4f80-bb7b-6ed92b62ed71
 
 #### RefA2VA · Voice-Conditioned Video & Audio
 
-Conditioning on a reference image, reference audio, and text prompts to jointly generate target video and speech across diverse styles and languages.
+Conditioning on a reference image, reference audio, and text prompts to jointly generate target video and audio across diverse styles and languages.
 
 <table>
 <thead>
@@ -95,7 +95,7 @@ https://github.com/user-attachments/assets/57eeffad-1192-47eb-9905-982a87a3e137
 
 #### Ref2VA · Image-to-Video & Audio
 
-Joint video and speech generation from a single reference image and text prompts (21 s, 1344 × 768).
+Joint video and audio generation from a single reference image and text prompts (21 s, 1344 × 768).
 
 https://github.com/user-attachments/assets/ecbaaa2d-ac74-427e-93cc-aa27262e8ebf
 
@@ -266,14 +266,14 @@ torchrun --standalone --nproc_per_node=4 \
 
 ### ⚡ Accelerated Inference with LightX2V
 
-LightX2V provides an optimized inference runtime for SenseNova-Realita. Its CLI and HTTP server expose audio-driven video generation as `refa2v` (RefA2V) and joint video and speech generation conditioned on reference audio as `refa2av` (RefA2VA).
+LightX2V provides an optimized inference runtime for SenseNova-Realita. Its CLI and HTTP server expose audio-driven video generation as `refa2v` (RefA2V) and joint video and audio generation conditioned on reference audio as `refa2av` (RefA2VA).
 
-| Runtime | Precision | Hardware | Tasks | Reported throughput (768p) |
-|---|---|---|---|---|
-| Native (Quick Start) | BF16 | 4× NVIDIA Hopper | `Ref2VA`, `RefA2V`, `RefA2VA` | Offline |
-| **LightX2V** | FP8 | 8× NVIDIA GeForce RTX 5090 (32 GB each) | `RefA2V`, `RefA2VA` | **24.8 fps** (RefA2V), **25.3 fps** (RefA2VA) |
+| Resolution | GPU configuration | `RefA2V` throughput | `RefA2VA` throughput |
+|---|---|---:|---:|
+| 544p | 4× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | **27.35 fps** | **27.8 fps** |
+| 768p | 8× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | **24.8 fps** | **25.3 fps** |
 
-Both LightX2V runs exceeded the 24 fps playback rate.
+Both tasks exceed the 24 fps playback rate at 544p on four GPUs and at 768p on eight GPUs.
 
 - **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
