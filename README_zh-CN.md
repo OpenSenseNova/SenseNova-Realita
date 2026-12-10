@@ -19,6 +19,8 @@
   &nbsp;&nbsp;
   <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8"><img src="https://img.shields.io/badge/Model-LightX2V--FP8-yellow?logo=huggingface" alt="LightX2V FP8 模型权重" height="21"></a>
   &nbsp;&nbsp;
+  <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF"><img src="https://img.shields.io/badge/Model-LightX2V--GGUF-yellow?logo=huggingface" alt="LightX2V GGUF 模型权重" height="21"></a>
+  &nbsp;&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="许可证：Apache-2.0" height="21"></a>
 </p>
 
@@ -28,7 +30,7 @@
 
 - **交互式控制。** SenseNova-Realita 支持通过音频或文本驱动角色，动作提示词最快可每 **17 帧**切换一次（24 fps 下约 **0.71 秒**），多数动作可在单个 17 帧片段内开始响应新的提示词。参见[每 0.71 秒切换一次的演示](#prompt-switching)。
 - **长时生成。** SenseNova-Realita 能够长时间保持人物外观与场景的一致。只需在开始时设定一次人物，模型可连续生成视频，时长可达 **24 小时**，效果见 [RefA2V 演示](#long-horizon-generation)。
-- **实时流式生成。** 实测表明，借助 [LightX2V](#lightx2v-inference) 推理加速，采用消费级 RTX 5090 的 8 卡和 4 卡，可分别在 768p 和 544p 分辨率下实现 24 fps 实时视频生成。
+- **实时流式生成。** 实测表明，借助 [LightX2V](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) 推理加速，采用消费级 RTX 5090 的 8 卡和 4 卡，可分别在 768p 和 544p 分辨率下实现 24 fps 实时视频生成。
 
 ### 📣 最新动态
 
@@ -280,17 +282,20 @@ torchrun --standalone --nproc_per_node=4 \
 
 LightX2V 通过 FP8 量化、算子融合、中间结果复用和 GPU 间通信优化，加速 SenseNova-Realita 的视频生成。它提供 WebSocket 流式接口，并根据缓冲状态进行调度，使交互过程中的音视频播放保持流畅。
 
-在 LightX2V 的命令行接口（CLI）和 HTTP 服务中，音频驱动视频生成任务使用 `refa2v`（RefA2V），基于文本和参考声音的音视频生成任务使用 `refa2av`（RefA2VA）。
+LightX2V 的命令行接口（CLI）和 HTTP 服务使用相同的任务名。
 
-| 分辨率 | GPU 配置 | `RefA2V` **Steady-state fps** | `RefA2VA` **Steady-state fps** |
-|---|---|---:|---:|
-| 544p | 4× NVIDIA GeForce RTX 5090（每张 32 GB，FP8） | 27.35 fps | 27.77 fps |
-| 768p | 8× NVIDIA GeForce RTX 5090（每张 32 GB，FP8） | 24.78 fps | 25.34 fps |
+- **RefA2V**（`refa2v`）用输入音频驱动角色，生成与音频同步的视频。
+- **RefA2VA**（`refa2av`）同时生成视频和语音。文本指定角色说什么，参考录音用于引导生成语音的音色。
 
-在消费级 RTX 5090 GPU 的离线基准测试中，LightX2V 使用八卡生成 768p 视频、四卡生成 544p 视频，均能满足 24 fps 实时播放的要求。
+在消费级 RTX 5090 GPU 上的离线基准测试中，两项任务的稳态生成帧率均高于实时播放所需的 24 fps。
+
+| 分辨率 | NVIDIA GeForce RTX 5090 数量 | RefA2V (fps) | RefA2VA (fps) |
+|---|---:|---:|---:|
+| 544p | 4 | 27.35 | 27.77 |
+| 768p | 8 | 24.78 | 25.34 |
 
 - **Hugging Face 模型权重** · [标准权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
-- **部署** · [LightX2V 仓库](https://github.com/ModelTC/LightX2V) · [推理配置](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI 示例](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP 服务与请求示例](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
+- **部署** · [LightX2V 仓库](https://github.com/ModelTC/LightX2V) · [SenseNova-Realita 推理指南](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)
 
 ### 参与贡献
 
