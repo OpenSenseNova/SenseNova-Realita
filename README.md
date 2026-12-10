@@ -19,6 +19,8 @@
   &nbsp;&nbsp;
   <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8"><img src="https://img.shields.io/badge/Model-LightX2V--FP8-yellow?logo=huggingface" alt="LightX2V FP8 model weights" height="21"></a>
   &nbsp;&nbsp;
+  <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF"><img src="https://img.shields.io/badge/Model-LightX2V--GGUF-yellow?logo=huggingface" alt="LightX2V GGUF model weights" height="21"></a>
+  &nbsp;&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" height="21"></a>
 </p>
 
@@ -28,7 +30,7 @@
 
 - **Interactive Control.** SenseNova-Realita drives a character with audio or text. Motion prompts can change as often as every 17 frames (about 0.71 s at 24 fps), and most motions start responding to a new prompt within a single 17-frame chunk. See the [Switch Every 0.71 s demo](#per-chunk-switching-every-17-frames).
 - **Long-Horizon Generation.** SenseNova-Realita keeps the character's appearance and the scene consistent over time. Set the character once at the start, and the model can generate up to 24 hours of continuous video, as shown in the [RefA2V demo](#refa2v--audio-driven-video-long-horizon-generation-up-to-24-hours).
-- **Real-Time Streaming.** Generate each audio-video chunk with four denoising steps. In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](#-inference-with-lightx2v) achieved real-time video generation at 24 fps in both configurations: 768p on eight GPUs and 544p on four.
+- **Real-Time Streaming.** Generate each audio-video chunk with four denoising steps. In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) achieved real-time video generation at 24 fps in both configurations: 768p on eight GPUs and 544p on four.
 
 ### 📣 Latest News
 
@@ -276,15 +278,15 @@ For SenseNova-Realita, LightX2V accelerates video generation through FP8 quantiz
 
 Its CLI and HTTP server expose video generation driven by audio as `refa2v` (RefA2V) and audio–video generation from text and a reference voice as `refa2av` (RefA2VA).
 
-| Resolution | GPU configuration | `RefA2V` **Steady-state fps** | `RefA2VA` **Steady-state fps** |
-|---|---|---:|---:|
-| 544p | 4× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | 27.35 fps | 27.77 fps |
-| 768p | 8× NVIDIA GeForce RTX 5090 (32 GB each, FP8) | 24.78 fps | 25.34 fps |
+In offline benchmarks on consumer-grade RTX 5090 GPUs, both tasks achieved steady-state frame rates above the 24 fps required for real-time playback.
 
-In offline benchmarks on consumer-grade RTX 5090 GPUs, LightX2V achieved real-time video generation at 24 fps in both configurations: 768p on eight GPUs and 544p on four.
+| Resolution | NVIDIA GeForce RTX 5090 GPUs | RefA2V (fps) | RefA2VA (fps) |
+|---|---:|---:|---:|
+| 544p | 4 | 27.35 | 27.77 |
+| 768p | 8 | 24.78 | 25.34 |
 
 - **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
-- **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
+- **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [SenseNova-Realita inference guide](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)
 
 ### Contributing
 
