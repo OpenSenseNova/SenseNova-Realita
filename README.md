@@ -276,10 +276,7 @@ torchrun --standalone --nproc_per_node=4 \
 
 For SenseNova-Realita, LightX2V accelerates video generation through FP8 quantization, operator fusion, reuse of intermediate results, and optimized inter-GPU communication. Its WebSocket streaming interface and buffer-aware scheduling keep audio and video playback smooth during interactive sessions.
 
-The LightX2V CLI and HTTP server use the same task names.
-
-- **RefA2V** (`refa2v`) animates the character in sync with the input audio.
-- **RefA2VA** (`refa2av`) generates video and speech together. The text specifies what the character says, and a reference recording guides how the voice sounds.
+Its CLI and HTTP server expose video generation driven by audio as `refa2v` (RefA2V) and audio–video generation from text and a reference voice as `refa2av` (RefA2VA).
 
 In offline benchmarks on consumer-grade RTX 5090 GPUs, both tasks achieved steady-state frame rates above the 24 fps required for real-time playback.
 

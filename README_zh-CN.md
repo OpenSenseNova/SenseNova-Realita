@@ -282,10 +282,7 @@ torchrun --standalone --nproc_per_node=4 \
 
 LightX2V 通过 FP8 量化、算子融合、中间结果复用和 GPU 间通信优化，加速 SenseNova-Realita 的视频生成。它提供 WebSocket 流式接口，并根据缓冲状态进行调度，使交互过程中的音视频播放保持流畅。
 
-LightX2V 的命令行接口（CLI）和 HTTP 服务使用相同的任务名。
-
-- **RefA2V**（`refa2v`）用输入音频驱动角色，生成与音频同步的视频。
-- **RefA2VA**（`refa2av`）同时生成视频和语音。文本指定角色说什么，参考录音用于引导生成语音的音色。
+在 LightX2V 的命令行接口（CLI）和 HTTP 服务中，音频驱动视频生成任务使用 `refa2v`（RefA2V），基于文本和参考声音的音视频生成任务使用 `refa2av`（RefA2VA）。
 
 在消费级 RTX 5090 GPU 上的离线基准测试中，两项任务的稳态生成帧率均高于实时播放所需的 24 fps。
 
