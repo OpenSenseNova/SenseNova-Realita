@@ -9,13 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://www.sensenova.cn/realita"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-00bfff.svg" alt="项目主页" height="21"></a>
+  <a href="https://www.sensenova.cn/realita"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-3B82B6.svg" alt="项目主页" height="21"></a>
   &nbsp;&nbsp;
   <a href="https://github.com/OpenSenseNova/SenseNova-Realita"><img src="https://img.shields.io/badge/Code-181717.svg?logo=github&logoColor=white" alt="代码" height="21"></a>
   &nbsp;&nbsp;
-  <a href="https://huggingface.co/sensenova/SenseNova-Realita-V1.0"><img src="https://img.shields.io/badge/Model-SenseNova--Realita--V1.0-yellow?logo=huggingface" alt="SenseNova-Realita V1.0 模型" height="21"></a>
+  <a href="https://huggingface.co/sensenova/SenseNova-Realita-V1.0"><img src="https://img.shields.io/badge/Model-V1.0-yellow?logo=huggingface" alt="SenseNova-Realita V1.0 模型" height="21"></a>
   &nbsp;&nbsp;
-  <a href="https://github.com/ModelTC/LightX2V"><img src="https://img.shields.io/badge/%E2%9A%A1%20LightX2V-181717.svg" alt="LightX2V GitHub 仓库" height="21"></a>
+  <a href="https://github.com/ModelTC/LightX2V"><img src="https://img.shields.io/badge/Inference-%E2%9A%A1%20LightX2V-181717.svg" alt="LightX2V GitHub 仓库" height="21"></a>
+  &nbsp;&nbsp;
+  <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8"><img src="https://img.shields.io/badge/Model-LightX2V--FP8-yellow?logo=huggingface" alt="LightX2V FP8 模型权重" height="21"></a>
   &nbsp;&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="许可证：Apache-2.0" height="21"></a>
 </p>
