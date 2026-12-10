@@ -28,7 +28,7 @@
 
 - **交互式控制。** SenseNova-Realita 支持通过音频或文本驱动角色，动作提示词最快可每 **17 帧**切换一次（24 fps 下约 **0.71 秒**），多数动作可在单个 17 帧片段内开始响应新的提示词。参见[每 0.71 秒切换一次的演示](#prompt-switching)。
 - **长时生成。** SenseNova-Realita 能够长时间保持人物外观与场景的一致。只需在开始时设定一次人物，模型可连续生成视频，时长可达 **24 小时**，效果见 [RefA2V 演示](#long-horizon-generation)。
-- **实时流式生成。** 实测表明，借助 [LightX2V](https://github.com/ModelTC/LightX2V) 推理加速，采用消费级 RTX 5090 的 8 卡和 4 卡，可分别在 768p 和 544p 分辨率下实现 24 fps 实时视频生成。详见 [SenseNova-Realita 推理指南](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)，提供 **[FP8 权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8)（推荐）和 [GGUF 权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)**。
+- **实时流式生成。** 实测表明，借助 [LightX2V](https://github.com/ModelTC/LightX2V) 推理加速，采用消费级 RTX 5090 的 8 卡和 4 卡，可分别在 768p 和 544p 分辨率下实现 24 fps 实时视频生成。详见 [SenseNova-Realita 推理指南](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)，提供 [FP8 权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8)（推荐）和 [GGUF 权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)。
 
 ### 📣 最新动态
 
