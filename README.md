@@ -292,9 +292,20 @@ In offline benchmarks on consumer-grade RTX 5090 GPUs, both tasks achieved stead
 
 ### 💬 Community
 
-<p align="left">
+<table>
+<thead>
+<tr>
+<th align="center">WeChat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" valign="middle">
   <img src="https://github.com/user-attachments/assets/4db8e1aa-d582-478c-8eb2-be0c48588227" alt="WeChat Group QR Code" width="200">
-</p>
+</td>
+</tr>
+</tbody>
+</table>
 
 ### Contributing
 
