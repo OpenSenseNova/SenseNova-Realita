@@ -151,8 +151,7 @@ def _audio_target_frames(num_samples: int, sample_rate: int) -> int:
     audio_frames = (num_samples * FPS + sample_rate - 1) // sample_rate
     chunks = max(
         1,
-        (audio_frames - TAIL_FRAMES + FRAMES_PER_CHUNK - 1)
-        // FRAMES_PER_CHUNK,
+        (audio_frames - TAIL_FRAMES + FRAMES_PER_CHUNK - 1) // FRAMES_PER_CHUNK,
     )
     return chunks * FRAMES_PER_CHUNK + TAIL_FRAMES
 
@@ -170,8 +169,10 @@ def _task(value: dict[str, Any], item: ManifestItem) -> H3Task:
 
 def _segments(value: dict[str, Any], item: ManifestItem) -> list[dict[str, Any]]:
     segments = value.get("segments")
-    if not isinstance(segments, list) or not segments or any(
-        not isinstance(segment, dict) for segment in segments
+    if (
+        not isinstance(segments, list)
+        or not segments
+        or any(not isinstance(segment, dict) for segment in segments)
     ):
         raise ValueError(f"{item.location} requires nonempty 'segments'")
 
@@ -269,4 +270,3 @@ def build_batch(item: ManifestItem, config: InputConfig) -> dict[str, Any]:
     if reference_audio is not None:
         batch["ref_audio_array"] = reference_audio.unsqueeze(0)
     return batch
-

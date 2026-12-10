@@ -284,6 +284,10 @@ In offline benchmarks on consumer-grade RTX 5090 GPUs, LightX2V achieved real-ti
 - **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [Inference configurations](https://github.com/ModelTC/LightX2V/tree/main/configs/minimax_h3_causal) · [CLI examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) · [HTTP server and request examples](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal/server)
 
+### Contributing
+
+For local checks and pull request guidance, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ### 🤝 Acknowledgements
 
 <p align="justify">The native SenseNova-Realita runtime builds on the MiniMax-H3 Ref2VA Diffusers model, <a href="https://github.com/huggingface/diffusers">Diffusers</a>, and <a href="https://github.com/Dao-AILab/flash-attention/tree/main/hopper">FlashAttention-3</a>. The distillation method builds on <a href="https://github.com/zhuang2002/Self_Gradient_Forcing">Self Gradient Forcing (SGF)</a>.</p>

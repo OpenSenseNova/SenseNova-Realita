@@ -205,18 +205,10 @@ class SenseNovaRealitaPipeline:
         self, images: list[Image.Image]
     ) -> tuple[torch.Tensor, list[ImageReferenceGeometry]]:
         video_vae = self.vae.vae
-        pixel_mean = torch.tensor(PIXEL_MEAN, device=self.device).view(
-            1, -1, 1, 1, 1
-        )
-        pixel_std = torch.tensor(PIXEL_STD, device=self.device).view(
-            1, -1, 1, 1, 1
-        )
-        latent_mean = torch.tensor(video_vae.config.latents_mean).view(
-            1, -1, 1, 1, 1
-        )
-        latent_std = torch.tensor(video_vae.config.latents_std).view(
-            1, -1, 1, 1, 1
-        )
+        pixel_mean = torch.tensor(PIXEL_MEAN, device=self.device).view(1, -1, 1, 1, 1)
+        pixel_std = torch.tensor(PIXEL_STD, device=self.device).view(1, -1, 1, 1, 1)
+        latent_mean = torch.tensor(video_vae.config.latents_mean).view(1, -1, 1, 1, 1)
+        latent_std = torch.tensor(video_vae.config.latents_std).view(1, -1, 1, 1, 1)
         rows = []
         geometries = []
         for image in images:
@@ -288,8 +280,10 @@ class SenseNovaRealitaPipeline:
         tasks = batch.get("task")
         if not isinstance(prompts, list) or len(prompts) != 1 or not prompts[0].strip():
             raise ValueError("prompt must contain one nonempty string")
-        if not isinstance(motions, list) or not motions or not all(
-            isinstance(text, str) and text.strip() for text in motions
+        if (
+            not isinstance(motions, list)
+            or not motions
+            or not all(isinstance(text, str) and text.strip() for text in motions)
         ):
             raise ValueError("motion_prompts must contain nonempty strings")
         if not torch.is_tensor(starts) or starts.ndim != 1:
@@ -324,9 +318,7 @@ class SenseNovaRealitaPipeline:
             device=self.device,
             dtype=torch.long,
         )
-        target_audio = self._normalize_target_audio(
-            batch, task, int(geometry[3])
-        )
+        target_audio = self._normalize_target_audio(batch, task, int(geometry[3]))
         return PreparedInput(
             prompt_embeds=prompt_embeds,
             tag_blocks=tag_blocks,
@@ -504,9 +496,7 @@ class SenseNovaRealitaPipeline:
         lengths = tuple(tags.numel() for tags in prepared.tag_blocks)
         blocks = torch.split(prepared.prompt_embeds, lengths, dim=1)
         empty_prompt = blocks[0][:, :0]
-        cache = KVCache(
-            num_blocks=len(self.transformer.transformer_blocks), plan=plan
-        )
+        cache = KVCache(num_blocks=len(self.transformer.transformer_blocks), plan=plan)
         generator = torch.Generator(self.device).manual_seed(seed)
         noise, condition_video = self._noise_state(prepared, generator)
         scheduler.set_timesteps(self.config.num_inference_steps, self.device)
@@ -546,7 +536,9 @@ class SenseNovaRealitaPipeline:
             output_decoders = None
             if RUNTIME.is_main:
                 output_decoders = (
-                    self.vae.create_video_decoder(prepared.geometry, prepared.num_frames),
+                    self.vae.create_video_decoder(
+                        prepared.geometry, prepared.num_frames
+                    ),
                     self.vae.create_audio_decoder(total_audio),
                 )
             for chunk_index in tqdm(
@@ -646,4 +638,3 @@ class SenseNovaRealitaPipeline:
             )
         finally:
             cache.clear()
-

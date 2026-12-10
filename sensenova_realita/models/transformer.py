@@ -46,13 +46,10 @@ def _apply_rotary_emb(
     sin = sin.to(hidden_states.dtype)[None, :, None, :]
     first, second = rotary.chunk(2, dim=-1)
     rotated = torch.cat((-second, first), dim=-1)
-    return torch.cat(
-        (rotary * cos + rotated * sin, passthrough), dim=-1
-    ).contiguous()
+    return torch.cat((rotary * cos + rotated * sin, passthrough), dim=-1).contiguous()
 
 
 class StreamingAttentionProcessor:
-
     def __init__(self, *, sequence_parallel: bool = False, block_index=None):
         self.sequence_parallel = sequence_parallel
         self.block_index = block_index
@@ -127,8 +124,7 @@ class CausalTransformer(DiffusersMiniMaxH3Transformer):
     def __init__(self, *args, **kwargs) -> None:
         if FA3 is None:
             raise ImportError(
-                "MiniMax-H3 requires Hopper FlashAttention-3 "
-                "(`flash_attn_interface`)"
+                "MiniMax-H3 requires Hopper FlashAttention-3 (`flash_attn_interface`)"
             ) from _FA3_IMPORT_ERROR
         super().__init__(*args, **kwargs)
         refiners = [block.attn for block in self.token_refiner.refiner_blocks]
@@ -139,15 +135,11 @@ class CausalTransformer(DiffusersMiniMaxH3Transformer):
             attention.set_processor(StreamingAttentionProcessor())
         for index, attention in enumerate(blocks):
             attention.set_processor(
-                StreamingAttentionProcessor(
-                    sequence_parallel=True, block_index=index
-                )
+                StreamingAttentionProcessor(sequence_parallel=True, block_index=index)
             )
 
     def get_fsdp_wrap_module_list(self):
-        return list(self.token_refiner.refiner_blocks) + list(
-            self.transformer_blocks
-        )
+        return list(self.token_refiner.refiner_blocks) + list(self.transformer_blocks)
 
     def forward(
         self,
@@ -288,15 +280,10 @@ class CausalTransformer(DiffusersMiniMaxH3Transformer):
         if RUNTIME.sequence_parallel:
             video_output = all_gather(video_output, dim=1)
             audio_output = all_gather(audio_output, dim=1)
-        video_output = video_output[:, :sequence_length].index_select(
-            1, video_indices
-        )
-        audio_output = audio_output[:, :sequence_length].index_select(
-            1, audio_indices
-        )
+        video_output = video_output[:, :sequence_length].index_select(1, video_indices)
+        audio_output = audio_output[:, :sequence_length].index_select(1, audio_indices)
         if not return_dict:
             return video_output, audio_output
         return MiniMaxH3TransformerOutput(
             sample=video_output, audio_sample=audio_output
         )
-

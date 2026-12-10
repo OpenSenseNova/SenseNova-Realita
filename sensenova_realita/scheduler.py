@@ -72,9 +72,7 @@ class RenoiseScheduler:
         )
 
     @staticmethod
-    def _renoise(
-        clean: H3State, noise: H3State, target: H3Sigma
-    ) -> H3State:
+    def _renoise(clean: H3State, noise: H3State, target: H3Sigma) -> H3State:
         def mix(x: torch.Tensor, n: torch.Tensor, s: torch.Tensor) -> torch.Tensor:
             dtype = torch.promote_types(x.dtype, torch.float32)
             scale = s.to(x.device, dtype).reshape((-1,) + (1,) * (x.ndim - 1))
@@ -97,4 +95,3 @@ class RenoiseScheduler:
     ) -> H3State:
         clean = self._step_to(state, velocity, sigma, sigma.zeros_like())
         return self._renoise(clean, noise, target_sigma)
-

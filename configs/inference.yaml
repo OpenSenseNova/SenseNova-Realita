@@ -26,4 +26,3 @@ attention:
   sink_ref_condition: true
   motion_prompt_origin: 20480
   media_origin: 30000
-

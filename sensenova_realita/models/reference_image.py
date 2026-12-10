@@ -73,12 +73,9 @@ def prepare_reference_image(
     scale = min(width / image.width, height / image.height)
     resized_width = min(width, max(1, round(image.width * scale)))
     resized_height = min(height, max(1, round(image.height * scale)))
-    resized = image.resize(
-        (resized_width, resized_height), Image.Resampling.LANCZOS
-    )
+    resized = image.resize((resized_width, resized_height), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB", (width, height), PAD_COLOR)
     canvas.paste(
         resized, ((width - resized_width) // 2, (height - resized_height) // 2)
     )
     return canvas
-
