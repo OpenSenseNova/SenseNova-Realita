@@ -298,9 +298,20 @@ LightX2V 通过 FP8 量化、算子融合、中间结果复用和 GPU 间通信�
 
 ### 💬 社区交流
 
-<p align="left">
+<table>
+<thead>
+<tr>
+<th align="center">微信交流群</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" valign="middle">
   <img src="https://github.com/user-attachments/assets/4db8e1aa-d582-478c-8eb2-be0c48588227" alt="微信交流群二维码" width="200">
-</p>
+</td>
+</tr>
+</tbody>
+</table>
 
 ### 参与贡献
 
