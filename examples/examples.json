@@ -812,80 +812,6 @@
     "reference_image": [
       "17_ref2va/reference.jpg"
     ],
-    "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop.\n\nsummary:\n[reference generation] A medium close-up shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
-    "segments": [
-      {
-        "end_frame": 84,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. <Subject 1> lifts the crossed pink and cyan light tubes up toward the camera with the same grip. She keeps her torso and head steady. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] We found a winner I love this one It's got the</d> Then she returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest."
-      },
-      {
-        "end_frame": 169,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. <Subject 1> raises her eyes and face toward the top of the frame. She keeps her hands and upper body still. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] thick trunk Where's succulent shopping</d> Then she returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest."
-      },
-      {
-        "end_frame": 254,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. <Subject 1> leans her upper body clearly forward toward the camera. She keeps her hands in their resting pose while her head follows her body. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] Ryan's gonna fill the planters out there too</d> Then she returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest."
-      },
-      {
-        "end_frame": 339,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. <Subject 1> tilts the crossed pink and cyan light tubes to one side with the same grip. She keeps her torso and head steady. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] This is so much fun Loading up on the succulents</d> Then she returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest."
-      },
-      {
-        "end_frame": 424,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. <Subject 1> nods her head firmly up and down. She keeps her hands and upper body still. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] I love to see it What a happy</d> Then she returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest."
-      },
-      {
-        "end_frame": 514,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman in a black cap and black jacket holding crossed pink and cyan light tubes against a blue-lit backdrop. <Subject 1> leans her upper body clearly back away from the camera. She keeps her hands in their resting pose while her head follows her body. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] little family we have right here Back at their apartment</d> Then she returns to a resting pose with her hands holding the crossed pink and cyan light tubes before her chest."
-      }
-    ]
-  },
-  {
-    "sample_id": "18_ref2va",
-    "task": "Ref2VA",
-    "fps": 24,
-    "height": 768,
-    "width": 1344,
-    "reference_image": [
-      "18_ref2va/reference.jpg"
-    ],
-    "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a woman with long dark hair and a white floral top, with a soft green outdoor background.\n\nsummary:\n[reference generation] A medium close-up shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a woman with long dark hair and a white floral top, with a soft green outdoor background. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her right hand resting below her face between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
-    "segments": [
-      {
-        "end_frame": 84,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman with long dark hair and a white floral top, with a soft green outdoor background. <Subject 1> lowers her right hand back to rest below her face. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] Good morning y'all Welcome back to another</d>"
-      },
-      {
-        "end_frame": 169,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman with long dark hair and a white floral top, with a soft green outdoor background. <Subject 1> lifts her chin up with a proud expression. She keeps her hands and upper body still. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] vlog I'm on my way to weightlifting and then afterwards</d> Then she returns to a resting pose with her right hand resting below her face."
-      },
-      {
-        "end_frame": 254,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman with long dark hair and a white floral top, with a soft green outdoor background. <Subject 1> bows her head and upper body forward from the waist. She keeps her hands in their resting pose while her head follows her body. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] I have an appointment with the Container Store to design</d> Then she returns to a resting pose with her right hand resting below her face."
-      },
-      {
-        "end_frame": 339,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman with long dark hair and a white floral top, with a soft green outdoor background. <Subject 1> raises her right index finger up beside her face to mark a point. She keeps her torso and head steady. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] my new closet Um if y'all have been watching</d> Then she returns to a resting pose with her right hand resting below her face."
-      },
-      {
-        "end_frame": 424,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman with long dark hair and a white floral top, with a soft green outdoor background. <Subject 1> raises her eyes and face toward the top of the frame. She keeps her hands and upper body still. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] the moving vlogs my old closetI had a closet custom made</d> Then she returns to a resting pose with her right hand resting below her face."
-      },
-      {
-        "end_frame": 514,
-        "motion_text": "[Shot 1] Static Shot. A medium close-up shot frames <Subject 1>, a woman with long dark hair and a white floral top, with a soft green outdoor background. <Subject 1> leans her upper body clearly forward toward the camera. She keeps her hands in their resting pose while her head follows her body. <Subject 1> (S1) speaks in a bright, bouncy, high-pitched cartoon-character voice: <d>[English] for the townhouse from IKEA Um by the way from IKEA</d> Then she returns to a resting pose with her right hand resting below her face."
-      }
-    ]
-  },
-  {
-    "sample_id": "19_ref2va",
-    "task": "Ref2VA",
-    "fps": 24,
-    "height": 1344,
-    "width": 768,
-    "reference_image": [
-      "19_ref2va/reference.jpg"
-    ],
     "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a woman with long dark hair and a black top against a clean white background.\n\nsummary:\n[reference generation] A close-up shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a woman with long dark hair and a black top against a clean white background. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her right hand resting below her face between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
     "segments": [
       {
@@ -915,13 +841,13 @@
     ]
   },
   {
-    "sample_id": "20_ref2va",
+    "sample_id": "18_ref2va",
     "task": "Ref2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "20_ref2va/reference.jpg"
+      "18_ref2va/reference.jpg"
     ],
     "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a woman with vivid red hair and a black sleeveless top in front of large softly lit windows.\n\nsummary:\n[reference generation] A medium shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a woman with vivid red hair and a black sleeveless top in front of large softly lit windows. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her left hand resting near her chest between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
     "segments": [
@@ -952,13 +878,13 @@
     ]
   },
   {
-    "sample_id": "21_ref2va",
+    "sample_id": "19_ref2va",
     "task": "Ref2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "21_ref2va/reference.jpg"
+      "19_ref2va/reference.jpg"
     ],
     "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a seated woman with dark hair wearing a loose white blouse under warm amber light.\n\nsummary:\n[reference generation] A medium close-up shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a seated woman with dark hair wearing a loose white blouse under warm amber light. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her left hand resting below her face between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
     "segments": [
@@ -989,13 +915,13 @@
     ]
   },
   {
-    "sample_id": "22_ref2va",
+    "sample_id": "20_ref2va",
     "task": "Ref2VA",
     "fps": 24,
     "height": 768,
     "width": 1344,
     "reference_image": [
-      "22_ref2va/reference.jpg"
+      "20_ref2va/reference.jpg"
     ],
     "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a woman with long dark hair in a floral dress holding a bright bouquet in a warm room.\n\nsummary:\n[reference generation] A medium shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a woman with long dark hair in a floral dress holding a bright bouquet in a warm room. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her right hand resting below her face while her left hand holds the flower bouquet between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
     "segments": [
@@ -1026,13 +952,13 @@
     ]
   },
   {
-    "sample_id": "23_ref2va",
+    "sample_id": "21_ref2va",
     "task": "Ref2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "23_ref2va/reference.jpg"
+      "21_ref2va/reference.jpg"
     ],
     "global_text": "subject_definitions:\n<Picture 1> establishes the composition and visual reference for [Shot 1].\n<Subject 1> is a woman in a pale pink dress holding a flower bouquet near a wooden doorway.\n\nsummary:\n[reference generation] A medium shot frames <Subject 1>; <Picture 1> directs the visual composition.\n\nretention_analysis:\n<Picture 1> and <Subject 1>: fully_preserved - preserve the subject's identity, framing, outfit, background, lighting and any visible props.\n\ndetailed_description:\n[Shot 1] Static Shot. A single person, <Subject 1>, is a woman in a pale pink dress holding a flower bouquet near a wooden doorway. The camera is locked with no zoom, pan, cut or reframing; the background, lighting and outfit remain unchanged, and props retain their appearance and grip. <Subject 1> returns to a resting pose with her hands holding the flower bouquet before her waist between gestures, with natural lip sync and blinking.\n\noverall_soundscape:\nClear close-miked speech while soft playful cartoon background music plays under the voice throughout.\n\nnon_diegetic_music:\nsoft playful cartoon background music plays under the voice throughout",
     "segments": [
@@ -1063,15 +989,15 @@
     ]
   },
   {
-    "sample_id": "24_refa2va",
+    "sample_id": "22_refa2va",
     "task": "RefA2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "24_refa2va/reference.jpg"
+      "22_refa2va/reference.jpg"
     ],
-    "ref_audio_path": "24_refa2va/audio.wav",
+    "ref_audio_path": "22_refa2va/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Vertical close-up at roughly face height, with the subject on the right side. Dark green leafy wall with cropped red neon lettering; warm light catches the face and hair.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She turns partly away and looks back toward the camera with parted lips and long brown hair with golden highlights. A black sleeveless high-neck top; no clearly visible accessories. Both hands are outside the frame; one bare shoulder and upper arm are visible. No held prop is visible.\n<Audio 1> is the reference audio track providing <Subject 1> (S1)'s vocal timbre, characterized by a medium-pitched voice; the original signal is not copied.\n\nsummary:\n[reference generation + audio reference] A vertical close-up frames <Subject 1> in a black sleeveless top before a leafy wall and red neon lettering, with hands initially out of frame. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition and <Audio 1> providing vocal reference without copying the original signal.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit, accessories, the initial hand positions describe the reference pose.\n<Audio 1>: reference - vocal timbre and natural cadence guide the newly written target dialogue while the original signal is not copied.\n\ndetailed_description:\n[Shot 1] Static Shot. Vertical close-up at roughly face height, with the subject on the right side. She turns partly away and looks back at the camera with parted lips and long brown hair with golden highlights. A black sleeveless high-neck top; no clearly visible accessories. Both hands are outside the frame; one bare shoulder and upper arm are visible. Dark green leafy wall with cropped red neon lettering; warm light catches the face and hair.\n\noverall_soundscape:\nQuiet indoor room tone sits beneath clear close-miked speech, with no music.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1145,15 +1071,15 @@
     ]
   },
   {
-    "sample_id": "25_refa2va",
+    "sample_id": "23_refa2va",
     "task": "RefA2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "25_refa2va/reference.jpg"
+      "23_refa2va/reference.jpg"
     ],
-    "ref_audio_path": "25_refa2va/audio.wav",
+    "ref_audio_path": "23_refa2va/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Vertical medium portrait, camera slightly above face height. A dark upholstered seat, warm wood wall, wooden chairs and a blurred framed picture in a softly lit interior.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She sits looking toward the camera with her head tilted and long dark brown hair falling over her left shoulder. Dark brown off-shoulder long-sleeved dress. Her right arm crosses her body and her right hand rests against her opposite arm; the left hand is obscured. No held prop is visible.\n<Audio 1> is the reference audio track providing <Subject 1> (S1)'s vocal timbre, characterized by a mid-high-pitched voice; the original signal is not copied.\n\nsummary:\n[reference generation + audio reference] A vertical medium portrait frames <Subject 1> in a dark off-shoulder dress on a dark seat, her right hand initially resting across her opposite arm. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition and <Audio 1> providing vocal reference without copying the original signal.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit and accessories remain consistent.\n<Audio 1>: reference - vocal timbre and natural cadence guide the newly written target dialogue while the original signal is not copied.\n\ndetailed_description:\n[Shot 1] Static Shot. Vertical medium portrait, camera above face height. She sits looking at the camera with her head tilted and long dark brown hair falling over her left shoulder. Dark brown off-shoulder long-sleeved dress. Her right arm crosses her body and her right hand rests against her opposite arm; the left hand is obscured. A dark upholstered seat, warm wood wall, wooden chairs and a blurred framed picture in a softly lit interior.\n\noverall_soundscape:\nQuiet indoor room tone sits beneath clear close-miked speech, with no music.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1227,15 +1153,15 @@
     ]
   },
   {
-    "sample_id": "26_refa2va",
+    "sample_id": "24_refa2va",
     "task": "RefA2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "26_refa2va/reference.jpg"
+      "24_refa2va/reference.jpg"
     ],
-    "ref_audio_path": "26_refa2va/audio.wav",
+    "ref_audio_path": "24_refa2va/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing A vertical medium close-up at face height with the subject near center. Warm orange light falls across her face and shoulders; blurred city lights appear against a pink evening sky.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She has long dark hair and looks downward with a calm expression. A dark strapless top and a small visible earring. Both hands are outside the initial image. No held prop is visible.\n<Audio 1> is the reference audio track providing <Subject 1> (S1)'s vocal timbre, characterized by a mid-high-pitched voice; the original signal is not copied.\n\nsummary:\n[reference generation + audio reference] A vertical medium close-up frames <Subject 1> in a dark strapless top against a softly blurred evening skyline. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition and <Audio 1> providing vocal reference without copying the original signal.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit and accessories remain consistent.\n<Audio 1>: reference - vocal timbre and natural cadence guide the newly written target dialogue while the original signal is not copied.\n\ndetailed_description:\n[Shot 1] Static Shot. A vertical medium close-up at face height with the subject near center. She has long dark hair and looks downward with a calm expression. A dark strapless top and a small visible earring. Both hands are outside the initial image. Warm orange light falls across her face and shoulders; blurred city lights appear against a pink evening sky.\n\noverall_soundscape:\nQuiet evening room tone sits beneath clear close-miked speech, with no music.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1309,15 +1235,15 @@
     ]
   },
   {
-    "sample_id": "27_refa2va",
+    "sample_id": "25_refa2va",
     "task": "RefA2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "27_refa2va/reference.jpg"
+      "25_refa2va/reference.jpg"
     ],
-    "ref_audio_path": "27_refa2va/audio.wav",
+    "ref_audio_path": "25_refa2va/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing a vertical outdoor action portrait of <Subject 1> on a snowy slope with blue-green powder and a selfie perspective; it is not a literal video frame.\n<Subject 1> is defined as the young woman in <Picture 1> with long pink hair and visible eyes, wearing a white helmet with blue goggles above her eyes, a cream-white jacket with plum sleeves, plum snow pants and gloves. Her left arm stays fixed at the right edge of the frame, and her right gloved hand is extended at the left middle of the frame. A snowboard is visible beneath her.\n<Audio 1> is the reference audio track providing <Subject 1> (S1)'s vocal timbre, characterized by a mid-high-pitched voice; the original signal is not copied.\n\nsummary:\n[reference generation + audio reference] A vertical action portrait frames <Subject 1> in winter clothing against a sunlit snowy slope and blue-green powder. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition and <Audio 1> providing vocal reference without copying the original signal.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, pink hair, white helmet, blue goggles, outfit and initial arm positions remain consistent.\n<Audio 1>: reference - vocal timbre and natural cadence guide the newly written target dialogue while the original signal is not copied.\n\ndetailed_description:\n[Shot 1] Static Shot. A vertical outdoor action portrait with a selfie perspective. A young woman with long pink hair and visible eyes. She wears a white helmet with blue goggles above her eyes, a cream-white jacket with plum sleeves, plum snow pants and gloves. Her left arm stays fixed at the right edge of the frame; her right gloved hand is extended at the left middle of the frame. Sunlit snowy slopes and a cloud of blue-green powder fill the background.\n\noverall_soundscape:\nQuiet outdoor winter ambience sits beneath clear close-miked speech, with no music.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1391,15 +1317,15 @@
     ]
   },
   {
-    "sample_id": "28_refa2va",
+    "sample_id": "26_refa2va",
     "task": "RefA2VA",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "28_refa2va/reference.jpg"
+      "26_refa2va/reference.jpg"
     ],
-    "ref_audio_path": "28_refa2va/audio.wav",
+    "ref_audio_path": "26_refa2va/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing A vertical close-up at approximately face height. Warm indoor light illuminates her face; the pale background includes an out-of-focus green accent.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She has long golden-brown hair and looks toward frame left with parted lips. She wears a white lace off-shoulder top with a narrow white strap. A bent arm rises beside her hair and a forearm crosses the lower edge; both hands are largely outside the frame. No held prop is visible.\n<Audio 1> is the reference audio track providing <Subject 1> (S1)'s vocal timbre, characterized by a mid-high-pitched voice; the original signal is not copied.\n\nsummary:\n[reference generation + audio reference] A vertical close-up frames <Subject 1> in a white lace top against a softly blurred indoor background. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition and <Audio 1> providing vocal reference without copying the original signal.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit and accessories remain consistent.\n<Audio 1>: reference - vocal timbre and natural cadence guide the newly written target dialogue while the original signal is not copied.\n\ndetailed_description:\n[Shot 1] Static Shot. A vertical close-up at approximately face height. She has long golden-brown hair and looks toward frame left with parted lips. She wears a white lace off-shoulder top with a narrow white strap. A bent arm rises beside her hair and a forearm crosses the lower edge; both hands are largely outside the frame. Warm indoor light illuminates her face; the pale background includes an out-of-focus green accent.\n\noverall_soundscape:\nQuiet indoor room tone sits beneath clear close-miked speech, with no music.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1473,105 +1399,15 @@
     ]
   },
   {
-    "sample_id": "29_refa2v",
+    "sample_id": "27_refa2v",
     "task": "RefA2V",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "29_refa2v/reference.jpg"
+      "27_refa2v/reference.jpg"
     ],
-    "audio_path": "29_refa2v/audio.wav",
-    "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Vertical medium close-up with her body angled sideways, placed toward the right of frame. Pale balcony columns and softly blurred bright buildings in daylight.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She looks downward toward frame left; dark shoulder-length hair frames her face. A translucent pale top with colorful embroidered flowers. Both hands are initially outside the picture; they may enter during generated gestures. No held prop is visible.\n<Audio 1> is the complete source audio reused 1:1 as the target video's complete final audio track; it is a real human talk in English with a voice with pitch unspecified.\n\nsummary:\n[reference generation + audio reuse] A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition while maintaining the unchanged 1:1 playback of <Audio 1>.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit, accessories, initial hand positions describe the reference pose.\n<Audio 1>: fully_copy - the entire source signal, including its layers, order, and timing, is the complete unchanged final track, with no sound added, removed, replaced, or redesigned.\n\ndetailed_description:\n[Shot 1] Static Shot. Vertical medium close-up with her body angled sideways, placed toward the right of frame. She looks downward toward frame left; dark shoulder-length hair frames her face. A translucent pale top with colorful embroidered flowers. Both hands are initially outside the picture. Pale balcony columns and softly blurred bright buildings in daylight.\n\noverall_soundscape:\nThe complete synchronized target soundtrack is kept unchanged as the final audio track, preserving the entire original signal with no added, removed, or redesigned sound.\n\nnon_diegetic_music:\nN/A",
-    "segments": [
-      {
-        "end_frame": 84,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> slowly lifts her shoulders in a relaxed shrug, with a serious, focused expression, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] We found a winner I love this one It's got</d>"
-      },
-      {
-        "end_frame": 169,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> nods her head in agreement as she speaks, with a playful grin, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] the thick trunk Where's succulent</d>"
-      },
-      {
-        "end_frame": 254,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> calmly settles her shoulders back and sits up taller, with a bright smile, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] shopping Ryan's gonna fill the planters out there too</d>"
-      },
-      {
-        "end_frame": 339,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> shakes her head from side to side with a wry smile, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] This is so much fun Loading up on the</d>"
-      },
-      {
-        "end_frame": 424,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> gently rolls her shoulders back and takes a calm breath, with a gentle smile, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] succulents I love to see it What a</d>"
-      },
-      {
-        "end_frame": 509,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> nods her head in agreement as she speaks, with raised eyebrows, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] happy little family we have right here Back at</d>"
-      },
-      {
-        "end_frame": 594,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> softly leans forward from the waist as if sharing a secret, with a thoughtful look, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] their apartment now I wanted to show you guys the signs he got</d>"
-      },
-      {
-        "end_frame": 679,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> lifts her chin with a confident expression, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] Um and these are gonna go outside</d>"
-      },
-      {
-        "end_frame": 764,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> naturally rolls her shoulders back and takes a calm breath, with a playful grin, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] here on like the brick wall I think it's gonna look really</d>"
-      },
-      {
-        "end_frame": 849,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> turns her head to her left, then looks back at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] cool So these are the ones we went back for 'cause we saw them like a week or</d>"
-      },
-      {
-        "end_frame": 934,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> slowly lifts her shoulders in a relaxed shrug, with a warm smile, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] two ago and we were there and loved them They kind of have this aged</d>"
-      },
-      {
-        "end_frame": 1019,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> raises her eyebrows with a curious, open expression, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] look Little Coca Cola little Budweiser and these were literally three</d>"
-      },
-      {
-        "end_frame": 1104,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> calmly leans forward from the waist as if sharing a secret, with raised eyebrows, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] for ten dollars Kind of touristy but I think they're gonna look really cool</d>"
-      },
-      {
-        "end_frame": 1189,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> tilts her head to her right with a thoughtful look, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] when they age I think they're all gonna look really cool together It's gonna add some</d>"
-      },
-      {
-        "end_frame": 1274,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> gently settles her shoulders back and sits up taller, with a serious, focused expression, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] color And then obviously we have his plant And then</d>"
-      },
-      {
-        "end_frame": 1359,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> glances to the side as if remembering something, then looks at the camera again. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] we've got all these succulents too Here's a little before</d>"
-      },
-      {
-        "end_frame": 1444,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> softly settles her shoulders back and sits up taller, with a bright smile, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] I don't know if all the after will be happening today, but you guys</d>"
-      },
-      {
-        "end_frame": 1529,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> lowers her gaze for a moment, then looks up again. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] see the walls we're talking about, and their apartment</d>"
-      },
-      {
-        "end_frame": 1568,
-        "motion_text": "[Shot 1] Static Shot. A vertical medium close-up frames <Subject 1> in a translucent floral embroidered top before a pale balcony. <Subject 1> naturally lifts her shoulders in a relaxed shrug, with a gentle smile, looking at the camera. <Subject 1> (S1) speaks in the voice of <Audio 1>: <d>[English] came with these planters.</d>"
-      }
-    ]
-  },
-  {
-    "sample_id": "30_refa2v",
-    "task": "RefA2V",
-    "fps": 24,
-    "height": 1344,
-    "width": 768,
-    "reference_image": [
-      "30_refa2v/reference.jpg"
-    ],
-    "audio_path": "30_refa2v/audio.wav",
+    "audio_path": "27_refa2v/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Vertical portrait with the seated subject right of center, viewed near eye level. Dark softly blurred indoor background; monochrome photograph.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She faces the camera with a composed expression and short wavy hair. Dark collared jacket and a metal wristwatch on her left wrist. Her left hand supports her chin; the other hand is partly obscured near her opposite arm. A flower container and papers rest on the table; no handheld prop.\n<Audio 1> is the complete source audio reused 1:1 as the target video's complete final audio track; it is a real human reading in English with a medium-pitched voice.\n\nsummary:\n[reference generation + audio reuse] A vertical monochrome portrait frames <Subject 1> seated at a table in a dark jacket, her left hand initially beneath her chin. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition while maintaining the unchanged 1:1 playback of <Audio 1>.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit, accessories, initial hand positions describe the reference pose.\n<Audio 1>: fully_copy - the entire source signal, including its layers, order, and timing, is the complete unchanged final track, with no sound added, removed, replaced, or redesigned.\n\ndetailed_description:\n[Shot 1] Static Shot. Vertical portrait with the seated subject right of center, viewed near eye level. She faces the camera with a composed expression and short wavy hair. Dark collared jacket and a metal wristwatch on her left wrist. Her left hand supports her chin; the other hand is partly obscured near her opposite arm. Dark softly blurred indoor background; monochrome photograph.\n\noverall_soundscape:\nThe complete synchronized target soundtrack is kept unchanged as the final audio track, preserving the entire original signal with no added, removed, or redesigned sound.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1681,15 +1517,15 @@
     ]
   },
   {
-    "sample_id": "31_refa2v",
+    "sample_id": "28_refa2v",
     "task": "RefA2V",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "31_refa2v/reference.jpg"
+      "28_refa2v/reference.jpg"
     ],
-    "audio_path": "31_refa2v/audio.wav",
+    "audio_path": "28_refa2v/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Vertical medium close-up viewed from slightly below, subject at image left. Warm side light outlines her face and hair against a dark burgundy textured backdrop.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She has long dark wavy hair, looks toward image right and upward, and wears dark lipstick. Dark green velvet over a black high-neck top, a pearl necklace and a large geometric earring. Both arms are crossed before her torso; one hand rests across the opposite upper arm and the other is partly visible. No held object is visible.\n<Audio 1> is the complete source audio reused 1:1 as the target video's complete final audio track; it is a real human reading in English with a mid-high-pitched voice.\n\nsummary:\n[reference generation + audio reuse] A vertical medium close-up frames <Subject 1> in dark green velvet and a pearl necklace before a burgundy backdrop. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition while maintaining the unchanged 1:1 playback of <Audio 1>.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit, accessories, initial hand positions describe the reference pose.\n<Audio 1>: fully_copy - the entire source signal, including its layers, order, and timing, is the complete unchanged final track, with no sound added, removed, replaced, or redesigned.\n\ndetailed_description:\n[Shot 1] Static Shot. Vertical medium close-up viewed from below, subject at image left. She has long dark wavy hair, looks toward image right and upward, and wears dark lipstick. Dark green velvet over a black high-neck top, a pearl necklace and a large geometric earring. Both arms are crossed before her torso; one hand rests across the opposite upper arm and the other is partly visible. Warm side light outlines her face and hair against a dark burgundy textured backdrop.\n\noverall_soundscape:\nThe complete synchronized target soundtrack is kept unchanged as the final audio track, preserving the entire original signal with no added, removed, or redesigned sound.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -1895,15 +1731,15 @@
     ]
   },
   {
-    "sample_id": "32_refa2v",
+    "sample_id": "29_refa2v",
     "task": "RefA2V",
     "fps": 24,
     "height": 768,
     "width": 1344,
     "reference_image": [
-      "32_refa2v/reference.jpg"
+      "29_refa2v/reference.jpg"
     ],
-    "audio_path": "32_refa2v/audio.wav",
+    "audio_path": "29_refa2v/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing Horizontal medium portrait, subject at the far right of the frame, near eye level. A pale green wall fills the left side; a white strip and red frame surround a dark interior with warm ceiling lights.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She faces the camera with a composed expression and long straight dark brown hair. White short-sleeved T-shirt with green printed lettering. Her right hand rests beneath her chin; her other forearm is on the red window ledge and its hand is obscured. No held prop is visible.\n<Audio 1> is the complete source audio reused 1:1 as the target video's complete final audio track; it is a real human reading in English with a medium-pitched voice.\n\nsummary:\n[reference generation + audio reuse] A horizontal medium portrait frames <Subject 1> in a white printed T-shirt at a red-framed window beside a green wall. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition while maintaining the unchanged 1:1 playback of <Audio 1>.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit, accessories, initial hand positions describe the reference pose.\n<Audio 1>: fully_copy - the entire source signal, including its layers, order, and timing, is the complete unchanged final track, with no sound added, removed, replaced, or redesigned.\n\ndetailed_description:\n[Shot 1] Static Shot. Horizontal medium portrait, subject at the far right of the frame, near eye level. She faces the camera with a composed expression and long straight dark brown hair. White short-sleeved T-shirt with green printed lettering. Her right hand rests beneath her chin; her other forearm is on the red window ledge and its hand is obscured. A pale green wall fills the left side; a white strip and red frame surround a dark interior with warm ceiling lights.\n\noverall_soundscape:\nThe complete synchronized target soundtrack is kept unchanged as the final audio track, preserving the entire original signal with no added, removed, or redesigned sound.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
@@ -2109,15 +1945,15 @@
     ]
   },
   {
-    "sample_id": "33_refa2v",
+    "sample_id": "30_refa2v",
     "task": "RefA2V",
     "fps": 24,
     "height": 1344,
     "width": 768,
     "reference_image": [
-      "33_refa2v/reference.jpg"
+      "30_refa2v/reference.jpg"
     ],
-    "audio_path": "33_refa2v/audio.wav",
+    "audio_path": "30_refa2v/audio.wav",
     "global_text": "subject_definitions:\n<Picture 1> serves as the visual and shot-planning reference for [Shot 1], establishing A vertical close-up from approximately face height. Soft warm daylight falls on her face; green plants and pale blinds blur behind her.; it is not a literal video frame.\n<Subject 1> is defined as the person in <Picture 1>: She has dark hair gathered in a high bun and looks toward the camera. She wears a white ruffled blouse, a fine necklace and a small earring. Both hands initially rest against the sides of her face and neck. No held prop is visible.\n<Audio 1> is the complete source audio reused 1:1 as the target video's complete final audio track; it is a real human reading in English with a mid-high-pitched voice.\n\nsummary:\n[reference generation + audio reuse] A vertical close-up frames <Subject 1> in a white ruffled blouse before blurred green plants and pale blinds. <Subject 1> speaks in the fixed composition, with <Picture 1> directing visual staging and composition while maintaining the unchanged 1:1 playback of <Audio 1>.\n\nretention_analysis:\n<Picture 1> (shot-planning reference for [Shot 1]): fully_preserved - the framing, subject placement, background and lighting remain consistent; it is not a literal frame.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, hair, outfit and accessories remain consistent.\n<Audio 1>: fully_copy - the entire source signal, including its layers, order, and timing, is the complete unchanged final track, with no sound added, removed, replaced, or redesigned.\n\ndetailed_description:\n[Shot 1] Static Shot. A vertical close-up from approximately face height. She has dark hair gathered in a high bun and looks at the camera. She wears a white ruffled blouse, a fine necklace and a small earring. Both hands initially rest against the sides of her face and neck. Soft warm daylight falls on her face; green plants and pale blinds blur behind her.\n\noverall_soundscape:\nThe complete synchronized target soundtrack is kept unchanged as the final audio track, preserving the entire original signal with no added, removed, or redesigned sound.\n\nnon_diegetic_music:\nN/A",
     "segments": [
       {
