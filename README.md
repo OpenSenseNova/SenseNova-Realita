@@ -11,8 +11,6 @@
 <p align="center">
   <a href="https://www.sensenova.ai/realita"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Homepage-3B82B6.svg" alt="Homepage" height="21"></a>
   &nbsp;&nbsp;
-  <a href="https://github.com/OpenSenseNova/SenseNova-Realita"><img src="https://img.shields.io/badge/Code-181717.svg?logo=github&logoColor=white" alt="Code" height="21"></a>
-  &nbsp;&nbsp;
   <a href="https://huggingface.co/sensenova/SenseNova-Realita-V1.0"><img src="https://img.shields.io/badge/Model-V1.0-yellow?logo=huggingface" alt="SenseNova-Realita V1.0 model" height="21"></a>
   &nbsp;&nbsp;
   <a href="https://github.com/ModelTC/LightX2V"><img src="https://img.shields.io/badge/Inference-%E2%9A%A1%20LightX2V-181717.svg" alt="LightX2V GitHub repository" height="21"></a>
@@ -30,7 +28,7 @@
 
 - **Interactive Control.** SenseNova-Realita drives a character with audio or text. Motion prompts can change as often as every 17 frames (about 0.71 s at 24 fps), and most motions start responding to a new prompt within a single 17-frame chunk. See the [Switch Every 0.71 s demo](#per-chunk-switching-every-17-frames).
 - **Long-Horizon Generation.** SenseNova-Realita keeps the character's appearance and the scene consistent over time. Set the character once at the start, and the model can generate up to 24 hours of continuous video, as shown in the [RefA2V demo](#refa2v--audio-driven-video-long-horizon-generation-up-to-24-hours).
-- **Real-Time Streaming.** Generate each audio-video chunk with four denoising steps. In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal) achieved real-time video generation at 24 fps in both configurations: 768p on eight GPUs and 544p on four.
+- **Real-Time Streaming.** In offline benchmarks on consumer-grade RTX 5090 GPUs, [LightX2V](https://github.com/ModelTC/LightX2V) generated video in real time at 24 fps using eight GPUs for 768p and four for 544p. See the [SenseNova-Realita guide](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal). Both **[FP8 weights](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) (recommended) and [GGUF weights](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)** are available.
 
 ### 📣 Latest News
 
