@@ -19,6 +19,10 @@
   &nbsp;&nbsp;
   <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF"><img src="https://img.shields.io/badge/Model-LightX2V--GGUF-yellow?logo=huggingface" alt="LightX2V GGUF 模型权重" height="21"></a>
   &nbsp;&nbsp;
+  <a href="https://nia.sensetime.com/"><img src="https://img.shields.io/badge/Product-NIA-blueviolet.svg" alt="产品体验：NIA" height="21"></a>
+  &nbsp;&nbsp;
+  <a href="https://discord.com/invite/BuTXPHmQub"><img src="https://img.shields.io/badge/Discord-Join-5865F2.svg?logo=discord&logoColor=white" alt="Discord" height="21"></a>
+  &nbsp;&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="许可证：Apache-2.0" height="21"></a>
 </p>
 
@@ -291,6 +295,12 @@ LightX2V 通过 FP8 量化、算子融合、中间结果复用和 GPU 间通信�
 
 - **Hugging Face 模型权重** · [标准权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **部署** · [LightX2V 仓库](https://github.com/ModelTC/LightX2V) · [SenseNova-Realita 推理指南](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)
+
+### 💬 社区交流
+
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/4db8e1aa-d582-478c-8eb2-be0c48588227" alt="微信交流群二维码" width="200">
+</p>
 
 ### 参与贡献
 

@@ -19,6 +19,10 @@
   &nbsp;&nbsp;
   <a href="https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF"><img src="https://img.shields.io/badge/Model-LightX2V--GGUF-yellow?logo=huggingface" alt="LightX2V GGUF model weights" height="21"></a>
   &nbsp;&nbsp;
+  <a href="https://nia.sensetime.com/"><img src="https://img.shields.io/badge/Product-NIA-blueviolet.svg" alt="Product: NIA" height="21"></a>
+  &nbsp;&nbsp;
+  <a href="https://discord.com/invite/BuTXPHmQub"><img src="https://img.shields.io/badge/Discord-Join-5865F2.svg?logo=discord&logoColor=white" alt="Discord" height="21"></a>
+  &nbsp;&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" height="21"></a>
 </p>
 
@@ -285,6 +289,12 @@ In offline benchmarks on consumer-grade RTX 5090 GPUs, both tasks achieved stead
 
 - **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [SenseNova-Realita inference guide](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)
+
+### 💬 Community
+
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/4db8e1aa-d582-478c-8eb2-be0c48588227" alt="WeChat Group QR Code" width="200">
+</p>
 
 ### Contributing
 
