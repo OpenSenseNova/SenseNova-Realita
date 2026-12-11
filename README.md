@@ -37,6 +37,7 @@
 ### 📣 Latest News
 
 - **[2026-12-10]** Public release of the SenseNova-Realita-V1.0 inference codebase.
+- **[2026-12-11]** You can now run RefA2V and RefA2VA on a **single RTX 5090 (32 GB)** using the [LightX2V FP8 presets](#-inference-with-lightx2v).
 
 ### 🎬 Demo
 
