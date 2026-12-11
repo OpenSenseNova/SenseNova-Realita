@@ -287,6 +287,8 @@ In offline benchmarks on consumer-grade RTX 5090 GPUs, both tasks achieved stead
 | 544p | 4 | 27.35 | 27.77 |
 | 768p | 8 | 24.78 | 25.34 |
 
+**Single-GPU inference.** To run SenseNova-Realita on a single RTX 5090 (32 GB), use the FP8 preset for [RefA2V](https://github.com/ModelTC/LightX2V/blob/main/configs/minimax_h3_causal/5090/refa2v_fp8_1gpu.json) or [RefA2VA](https://github.com/ModelTC/LightX2V/blob/main/configs/minimax_h3_causal/5090/refa2av_fp8_1gpu.json).
+
 - **Model weights on Hugging Face** · [Standard checkpoint](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **Deployment** · [LightX2V repository](https://github.com/ModelTC/LightX2V) · [SenseNova-Realita inference guide](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)
 

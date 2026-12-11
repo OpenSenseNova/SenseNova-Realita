@@ -293,6 +293,8 @@ LightX2V 通过 FP8 量化、算子融合、中间结果复用和 GPU 间通信�
 | 544p | 4 | 27.35 | 27.77 |
 | 768p | 8 | 24.78 | 25.34 |
 
+**单卡推理。** 使用一张 RTX 5090（32 GB）即可运行 SenseNova-Realita。请按任务选择 [RefA2V](https://github.com/ModelTC/LightX2V/blob/main/configs/minimax_h3_causal/5090/refa2v_fp8_1gpu.json) 或 [RefA2VA](https://github.com/ModelTC/LightX2V/blob/main/configs/minimax_h3_causal/5090/refa2av_fp8_1gpu.json) 配置。
+
 - **Hugging Face 模型权重** · [标准权重](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0) · [FP8](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8) · [GGUF](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF)
 - **部署** · [LightX2V 仓库](https://github.com/ModelTC/LightX2V) · [SenseNova-Realita 推理指南](https://github.com/ModelTC/LightX2V/tree/main/scripts/minimax_h3_causal)
 
